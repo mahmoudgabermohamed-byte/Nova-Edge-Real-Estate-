@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Edge | لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --dark:#1A1D1F; --accent:#B84A00; --bg:#F1F5F9; --white:#FFF; --border:#CBD5E1; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--dark); }
+    .login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+    .card { background:var(--white); border:1px solid var(--border); padding:28px; width:100%; max-width:420px; box-shadow:0 10px 25px rgba(0,0,0,0.06); }
+    h2 { margin-bottom:18px; font-weight:800; }
+    .fg { margin-bottom:14px; }
+    .fg label { display:block; font-weight:700; font-size:13px; margin-bottom:5px; }
+    .fg input, .fg select, .fg textarea { width:100%; padding:10px; border:1px solid var(--border); font-family:inherit; font-size:14px; }
+    .btn { padding:10px 18px; border:none; font-family:inherit; font-weight:700; cursor:pointer; font-size:14px; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-dark { background:var(--dark); color:#fff; }
+    .btn-danger { background:#B91C1C; color:#fff; padding:6px 12px; font-size:12px; }
+    .topbar { background:var(--dark); color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+    .container { max-width:1100px; margin:28px auto; padding:0 20px; }
+    .tabs { display:flex; gap:10px; margin-bottom:20px; }
+    .tab { padding:10px 20px; background:#E2E8F0; cursor:pointer; font-weight:700; }
+    .tab.active { background:var(--accent); color:#fff; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media(max-width:700px) { .grid-2 { grid-template-columns:1fr; } }
+    .box { background:#fff; border:1px solid var(--border); padding:22px; margin-bottom:24px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { padding:10px; border-bottom:1px solid var(--border); text-align:right; }
+    th { background:#F8FAFC; }
+    .thumb { width:56px; height:42px; object-fit:cover; background:#E2E8F0; }
+    .status-msg { margin-top:10px; font-size:13px; font-weight:700; }
+  </style>
+</head>
+<body>
+
+<div id="loginView" class="login-wrap">
+  <div class="card">
+    <h2>لوحة تحكم NOVA EDGE</h2>
+    <form onsubmit="handleLogin(event)">
+      <div class="fg"><label>البريد الإلكتروني</label><input type="email" id="loginEmail" required></div>
+      <div class="fg"><label>كلمة المرور</label><input type="password" id="loginPass" required></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">تسجيل الدخول</button>
+      <div id="loginMsg" class="status-msg" style="color:#B91C1C;"></div>
+    </form>
+  </div>
+</div>
+
+<div id="dashView" style="display:none;">
+  <div class="topbar">
+    <div><strong>NOVA EDGE</strong> | لوحة إدارة المشاريع والوحدات</div>
+    <button class="btn btn-primary" onclick="handleLogout()">تسجيل خروج</button>
+  </div>
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('units', this)">إدارة الوحدات (Units)</div>
+      <div class="tab" onclick="switchTab('projects', this)">إدارة المشاريع (Projects)</div>
+    </div>
+
+    <!-- UNITS PANEL -->
+    <div id="panel-units" class="panel active">
+      <div class="box">
+        <h2>إضافة وحدة جديدة</h2>
+        <form onsubmit="addUnit(event)">
+          <div class="grid-2">
+            <div class="fg"><label>عنوان الوحدة (عربي)</label><input id="uTitleAr" required placeholder="مثال: شقة 180م بالتجمع الخامس"></div>
+            <div class="fg"><label>عنوان الوحدة (إنجليزي)</label><input id="uTitleEn" required placeholder="e.g. 180sqm Apartment in New Cairo"></div>
+            <div class="fg"><label>المنطقة (عربي)</label><input id="uAreaAr" required placeholder="التجمع الخامس"></div>
+            <div class="fg"><label>المنطقة (إنجليزي)</label><input id="uAreaEn" required placeholder="New Cairo"></div>
+            <div class="fg"><label>المشروع التابع له (اختياري)</label><select id="uProject"><option value="">بدون مشروع محدد</option></select></div>
+            <div class="fg"><label>نوع الوحدة</label>
+              <select id="uType">
+                <option value="apartment">شقة</option>
+                <option value="villa">فيلا</option>
+                <option value="duplex">دوبلكس</option>
+                <option value="commercial">تجاري</option>
+                <option value="admin">إداري</option>
+              </select>
+            </div>
+            <div class="fg"><label>نوع العرض</label>
+              <select id="uOffer">
+                <option value="sale">للبيع / شراء</option>
+                <option value="rent">للإيجار</option>
+                <option value="resale">إعادة بيع (Resale)</option>
+              </select>
+            </div>
+            <div class="fg"><label>الحالة</label>
+              <select id="uStatus">
+                <option value="ready">متاح - استلام فوري</option>
+                <option value="under_construction">متاح - تحت الإنشاء</option>
+                <option value="reserved">محجوز</option>
+                <option value="sold">تم البيع</option>
+              </select>
+            </div>
+            <div class="fg"><label>السعر (ج.م)</label><input type="number" id="uPrice" required></div>
+            <div class="fg"><label>المساحة (م²)</label><input type="number" id="uSqm"></div>
+            <div class="fg"><label>عدد الغرف</label><input type="number" id="uBeds"></div>
+            <div class="fg"><label>عدد الحمامات</label><input type="number" id="uBaths"></div>
+          </div>
+          <div class="grid-2">
+            <div class="fg"><label>التفاصيل (عربي)</label><textarea id="uDescAr" rows="3"></textarea></div>
+            <div class="fg"><label>التفاصيل (إنجليزي)</label><textarea id="uDescEn" rows="3"></textarea></div>
+          </div>
+          <div class="fg"><label>صور الوحدة (يمكنك اختيار أكثر من صورة)</label><input type="file" id="uImages" accept="image/*" multiple></div>
+          <button type="submit" class="btn btn-primary" id="uSubmitBtn">حفظ ونشر الوحدة</button>
+          <div id="uMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="box">
+        <h2>الوحدات الحالية</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>الصورة</th><th>العنوان</th><th>المنطقة</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr></thead>
+            <tbody id="unitsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS PANEL -->
+    <div id="panel-projects" class="panel">
+      <div class="box">
+        <h2>إضافة مشروع جديد</h2>
+        <form onsubmit="addProject(event)">
+          <div class="grid-2">
+            <div class="fg"><label>اسم المشروع (عربي)</label><input id="pNameAr" required></div>
+            <div class="fg"><label>اسم المشروع (إنجليزي)</label><input id="pNameEn" required></div>
+            <div class="fg"><label>المنطقة (عربي)</label><input id="pAreaAr" required></div>
+            <div class="fg"><label>المنطقة (إنجليزي)</label><input id="pAreaEn" required></div>
+          </div>
+          <div class="grid-2">
+            <div class="fg"><label>وصف المشروع (عربي)</label><textarea id="pDescAr" rows="3"></textarea></div>
+            <div class="fg"><label>وصف المشروع (إنجليزي)</label><textarea id="pDescEn" rows="3"></textarea></div>
+          </div>
+          <div class="fg"><label>صورة المشروع الرئيسية</label><input type="file" id="pImage" accept="image/*"></div>
+          <button type="submit" class="btn btn-primary" id="pSubmitBtn">حفظ ونشر المشروع</button>
+          <div id="pMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="box">
+        <h2>المشاريع الحالية</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>الصورة</th><th>اسم المشروع</th><th>المنطقة</th><th>إجراء</th></tr></thead>
+            <tbody id="projectsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://hpfmnkhwfwpingzwhfgy.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_nJZ8f4VYbd26Vzj5MLgA7w_7MJh9uyq";
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function checkAuth() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('dashView').style.display = 'block';
+      loadAll();
+    } else {
+      document.getElementById('loginView').style.display = 'flex';
+      document.getElementById('dashView').style.display = 'none';
+    }
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPass').value;
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      document.getElementById('loginMsg').textContent = 'خطأ في البيانات: ' + error.message;
+    } else {
+      checkAuth();
+    }
+  }
+
+  async function handleLogout() {
+    await sb.auth.signOut();
+    checkAuth();
+  }
+
+  function switchTab(name, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('panel-' + name).classList.add('active');
+  }
+
+  async function uploadFile(file) {
+    const ext = file.name.split('.').pop();
+    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+    const { error } = await sb.storage.from('property-images').upload(fileName, file);
+    if (error) throw error;
+    const { data } = sb.storage.from('property-images').getPublicUrl(fileName);
+    return data.publicUrl;
+  }
+
+  async function addProject(e) {
+    e.preventDefault();
+    const btn = document.getElementById('pSubmitBtn');
+    const msg = document.getElementById('pMsg');
+    btn.disabled = true; msg.textContent = 'جاري الرفع والحفظ...';
+    try {
+      let imageUrl = '';
+      const file = document.getElementById('pImage').files[0];
+      if (file) imageUrl = await uploadFile(file);
+      const { error } = await sb.from('projects').insert([{
+        name_ar: document.getElementById('pNameAr').value,
+        name_en: document.getElementById('pNameEn').value,
+        area_ar: document.getElementById('pAreaAr').value,
+        area_en: document.getElementById('pAreaEn').value,
+        desc_ar: document.getElementById('pDescAr').value,
+        desc_en: document.getElementById('pDescEn').value,
+        image_url: imageUrl
+      }]);
+      if (error) throw error;
+      e.target.reset();
+      msg.style.color = '#15803D'; msg.textContent = 'تم حفظ المشروع بنجاح!';
+      loadAll();
+    } catch (err) {
+      msg.style.color = '#B91C1C'; msg.textContent = 'حدث خطأ: ' + err.message;
+    } finally { btn.disabled = false; }
+  }
+
+  async function addUnit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('uSubmitBtn');
+    const msg = document.getElementById('uMsg');
+    btn.disabled = true; msg.textContent = 'جاري رفع الصور وحفظ الوحدة...';
+    try {
+      const files = Array.from(document.getElementById('uImages').files);
+      const imageUrls = [];
+      for (const f of files) imageUrls.push(await uploadFile(f));
+      const projectId = document.getElementById('uProject').value || null;
+      const { error } = await sb.from('units').insert([{
+        project_id: projectId,
+        title_ar: document.getElementById('uTitleAr').value,
+        title_en: document.getElementById('uTitleEn').value,
+        area_ar: document.getElementById('uAreaAr').value,
+        area_en: document.getElementById('uAreaEn').value,
+        unit_type: document.getElementById('uType').value,
+        offer_type: document.getElementById('uOffer').value,
+        status: document.getElementById('uStatus').value,
+        price: Number(document.getElementById('uPrice').value),
+        sqm: document.getElementById('uSqm').value ? Number(document.getElementById('uSqm').value) : null,
+        beds: document.getElementById('uBeds').value ? Number(document.getElementById('uBeds').value) : null,
+        baths: document.getElementById('uBaths').value ? Number(document.getElementById('uBaths').value) : null,
+        desc_ar: document.getElementById('uDescAr').value,
+        desc_en: document.getElementById('uDescEn').value,
+        images: imageUrls
+      }]);
+      if (error) throw error;
+      e.target.reset();
+      msg.style.color = '#15803D'; msg.textContent = 'تم نشر الوحدة بنجاح!';
+      loadAll();
+    } catch (err) {
+      msg.style.color = '#B91C1C'; msg.textContent = 'حدث خطأ: ' + err.message;
+    } finally { btn.disabled = false; }
+  }
+
+  async function deleteItem(table, id) {
+    if (!confirm('هل أنت متأكد من الحذف؟')) return;
+    await sb.from(table).delete().eq('id', id);
+    loadAll();
+  }
+
+  async function loadAll() {
+    const [pRes, uRes] = await Promise.all([
+      sb.from('projects').select('*').order('created_at', { ascending: false }),
+      sb.from('units').select('*').order('created_at', { ascending: false })
+    ]);
+    const projects = pRes.data || [];
+    const units = uRes.data || [];
+
+    document.getElementById('uProject').innerHTML = '<option value="">بدون مشروع محدد</option>' +
+      projects.map(p => `<option value="${p.id}">${p.name_ar}</option>`).join('');
+
+    document.getElementById('projectsTable').innerHTML = projects.map(p => `
+      <tr>
+        <td><img class="thumb" src="${p.image_url || ''}"></td>
+        <td>${p.name_ar}</td>
+        <td>${p.area_ar}</td>
+        <td><button class="btn btn-danger" onclick="deleteItem('projects','${p.id}')">حذف</button></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('unitsTable').innerHTML = units.map(u => `
+      <tr>
+        <td><img class="thumb" src="${(u.images && u.images[0]) || ''}"></td>
+        <td>${u.title_ar}</td>
+        <td>${u.area_ar}</td>
+        <td>${Number(u.price).toLocaleString()} ج.م</td>
+        <td>${u.status}</td>
+        <td><button class="btn btn-danger" onclick="deleteItem('units','${u.id}')">حذف</button></td>
+      </tr>
+    `).join('');
+  }
+
+  checkAuth();
+</script>
+</body>
+</html>

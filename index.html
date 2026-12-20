@@ -33,6 +33,9 @@
         };
     </script>
 
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <style>
         body {
             font-family: 'Cairo', system-ui, sans-serif;
@@ -681,208 +684,17 @@
     <!-- ==================== TOAST CONTAINER ==================== -->
     <div id="toastContainer" class="fixed bottom-5 start-5 z-50 space-y-2"></div>
 
-    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <!-- ==================== APPLICATION LOGIC (SUPABASE CONNECTED) ==================== -->
     <script>
+        const SUPABASE_URL = 'https://hpfmnkhwfwpingzwhfgy.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_nJZ8f4VYbd26Vzj5MLgA7w_7MJh9uyq';
+        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
         const WHATSAPP_PRIMARY = '201154926008';
         const FALLBACK_IMG = 'https://placehold.co/800x500/1A1D1F/FFFFFF?text=NOVA+EDGE+REAL+ESTATE';
 
-        // Seed Data
-        const defaultProjects = [
-            {
-                id: 'p1',
-                titleAr: 'كمبوند نوفا ريزيدنس - التجمع الخامس',
-                titleEn: 'Nova Residence - New Cairo',
-                location: 'New Cairo',
-                price: '5,800,000 EGP',
-                deliveryAr: 'استلام فوري و 2027',
-                deliveryEn: 'Ready & 2027 Delivery',
-                paymentAr: '10% مقدم وتقسيط حتى 8 سنوات',
-                paymentEn: '10% Down Payment up to 8 Years',
-                descAr: 'مشروع سكني متكامل الخدمات في قلب التجمع الخامس بمساحات خضراء واسعة، نادي اجتماعي، وأمن وحراسة 24/7.',
-                descEn: 'Integrated residential compound in the heart of New Cairo featuring lush landscapes, clubhouse, and 24/7 security.',
-                amenitiesAr: ['مساحات خضراء وبحيرات', 'أمن وحراسة 24/7', 'نادي اجتماعي وجيم', 'جراجات تحت الأرض'],
-                amenitiesEn: ['Green Landscapes & Lagoons', '24/7 Security', 'Clubhouse & Gym', 'Underground Parking'],
-                image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'
-            },
-            {
-                id: 'p2',
-                titleAr: 'إيدج بيزنس هب - الشيخ زايد',
-                titleEn: 'Edge Business Hub - Sheikh Zayed',
-                location: 'Sheikh Zayed',
-                price: '4,200,000 EGP',
-                deliveryAr: 'استلام فوري',
-                deliveryEn: 'Ready to Move',
-                paymentAr: '15% مقدم وتقسيط 6 سنوات',
-                paymentEn: '15% Down Payment - 6 Years',
-                descAr: 'مجمع تجاري وإداري فاخر على محور 26 يوليو مباشرة، مثالي للشركات والعيادات والاستثمار بعائد إيجاري مرتفع.',
-                descEn: 'Premium commercial and administrative hub directly on 26th of July Corridor, ideal for offices, clinics, and high-yield ROI.',
-                amenitiesAr: ['موقع مباشر على المحور', 'تكييف مركزي', 'قاعات اجتماعات ذكية', 'أمن وكاميرات مراقبة'],
-                amenitiesEn: ['Direct Corridor Access', 'Central AC', 'Smart Meeting Rooms', 'CCTV & Security'],
-                image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80'
-            },
-            {
-                id: 'p3',
-                titleAr: 'نوفا باي - الساحل الشمالي',
-                titleEn: 'Nova Bay - North Coast',
-                location: 'North Coast',
-                price: '7,400,000 EGP',
-                deliveryAr: 'تسليم 2028',
-                deliveryEn: '2028 Delivery',
-                paymentAr: '10% مقدم وتقسيط 9 سنوات',
-                paymentEn: '10% Down Payment - 9 Years',
-                descAr: 'شاليهات وفيلات صف أول على البحر في سيدي عبدالرحمن بتشطيب كامل وتكييفات وخدمات فندقية متكاملة.',
-                descEn: 'Front-row chalets and villas in Sidi Abdel Rahman with full finishing, ACs, and 5-star hotel services.',
-                amenitiesAr: ['شاطئ خاص', 'حمامات سباحة متنوعة', 'فندق 5 نجوم', 'منطقة مطاعم وكافيهات'],
-                amenitiesEn: ['Private Beach', 'Multiple Pools', '5-Star Hotel', 'Dining & Cafes Strip'],
-                image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80'
-            }
-        ];
-
-        const defaultUnits = [
-            {
-                id: 'u1',
-                projectId: 'p1',
-                code: 'NE-101',
-                titleAr: 'شقة فاخرة 185م فيو لاندسكيب',
-                titleEn: 'Luxury 185m² Landscape View Apartment',
-                location: 'New Cairo',
-                offerType: 'For Sale',
-                status: 'Ready to Move',
-                type: 'Apartment',
-                area: 185,
-                beds: 3,
-                baths: 3,
-                finishingAr: 'نصف تشطيب',
-                finishingEn: 'Semi-Finished',
-                price: '6,450,000 EGP',
-                paymentAr: '10% مقدم وتقسيط 8 سنوات',
-                paymentEn: '10% Down Payment - 8 Years',
-                image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'u2',
-                projectId: 'p2',
-                code: 'NE-204',
-                titleAr: 'مكتب إداري 110م متشطب بالتكييفات للإيجار',
-                titleEn: '110m² Fully Finished Office for Rent',
-                location: 'Sheikh Zayed',
-                offerType: 'For Rent',
-                status: 'Ready to Move',
-                type: 'Office',
-                area: 110,
-                beds: 3,
-                baths: 2,
-                finishingAr: 'تشطيب سوبر لوكس + تكييفات',
-                finishingEn: 'Super Lux + ACs',
-                price: '48,000 EGP / شهر',
-                paymentAr: 'تأمين شهرين + عقد سنوي',
-                paymentEn: '2 Months Deposit - Annual Contract',
-                image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'u3',
-                projectId: 'p1',
-                code: 'NE-309',
-                titleAr: 'تاون هاوس كورنر 240م بحديقة خاصة (إعادة بيع)',
-                titleEn: '240m² Corner Townhouse with Garden (Resale)',
-                location: 'New Cairo',
-                offerType: 'Resale',
-                status: 'Under Construction',
-                type: 'Townhouse',
-                area: 240,
-                beds: 4,
-                baths: 4,
-                finishingAr: 'نصف تشطيب',
-                finishingEn: 'Semi-Finished',
-                price: '12,200,000 EGP',
-                paymentAr: 'مقدم 4.5 مليون والباقي أقساط مع المطور',
-                paymentEn: '4.5M Down + Remaining Installments',
-                image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'u4',
-                projectId: 'p3',
-                code: 'NE-412',
-                titleAr: 'فيلا مستقلة 320م صف أول بحر',
-                titleEn: '320m² Standalone Seafront Villa',
-                location: 'North Coast',
-                offerType: 'For Sale',
-                status: 'Under Construction',
-                type: 'Villa',
-                area: 320,
-                beds: 5,
-                baths: 5,
-                finishingAr: 'تشطيب كامل بالتكييفات',
-                finishingEn: 'Fully Finished with ACs',
-                price: '19,500,000 EGP',
-                paymentAr: '10% مقدم وتقسيط 9 سنوات',
-                paymentEn: '10% Down Payment - 9 Years',
-                image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80'
-            },
-            {
-                id: 'u5',
-                projectId: '',
-                code: 'NE-515',
-                titleAr: 'شقة 160م متشطبة بالكامل في شيراتون',
-                titleEn: '160m² Fully Finished Apartment in Sheraton',
-                location: 'Sheraton',
-                offerType: 'For Rent',
-                status: 'Reserved',
-                type: 'Apartment',
-                area: 160,
-                beds: 3,
-                baths: 2,
-                finishingAr: 'تشطيب فندقي',
-                finishingEn: 'Hotel Finishing',
-                price: '28,000 EGP / شهر',
-                paymentAr: 'إيجار شهري - متاحة للسكن أو المكاتب',
-                paymentEn: 'Monthly Rent - Residential or Office',
-                image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80'
-            }
-        ];
-
-        const openJobs = [
-            {
-                id: 'j1',
-                val: 'Senior Property Consultant',
-                titleAr: 'مستشار عقاري أول (Senior Property Consultant)',
-                titleEn: 'Senior Property Consultant',
-                locAr: 'شيراتون، القاهرة • دوام كامل',
-                locEn: 'Sheraton, Cairo • Full-time',
-                reqAr: 'خبرة لا تقل عن سنتين في السوق العقاري المصري، مهارات تفاوض وإغلاق صفقات عالية.',
-                reqEn: 'Minimum 2+ years in Egyptian real estate brokerage with strong closing and negotiation skills.'
-            },
-            {
-                id: 'j2',
-                val: 'Real Estate Sales Advisor',
-                titleAr: 'استشاري مبيعات عقارية (Real Estate Sales Advisor)',
-                titleEn: 'Real Estate Sales Advisor',
-                locAr: 'شيراتون، القاهرة • دوام كامل',
-                locEn: 'Sheraton, Cairo • Full-time',
-                reqAr: 'خبرة من 0 إلى سنتين، مهارات تواصل ممتازة وشغف بمجال المبيعات والعقارات.',
-                reqEn: '0–2 years experience, excellent communication skills, and strong passion for real estate sales.'
-            },
-            {
-                id: 'j3',
-                val: 'Digital Marketing Specialist',
-                titleAr: 'أخصائي تسويق رقمي (Digital Marketing Specialist)',
-                titleEn: 'Digital Marketing Specialist',
-                locAr: 'شيراتون، القاهرة • دوام كامل',
-                locEn: 'Sheraton, Cairo • Full-time',
-                reqAr: 'خبرة في إدارة حملات Meta & Google Ads وتوليد عملاء محتملين (Lead Generation) للعقارات.',
-                reqEn: 'Proven experience in Meta & Google Ads campaigns and real estate lead generation.'
-            },
-            {
-                id: 'j4',
-                val: 'Real Estate Operations Coordinator',
-                titleAr: 'منسق عمليات عقارية (Operations Coordinator)',
-                titleEn: 'Real Estate Operations Coordinator',
-                locAr: 'شيراتون، القاهرة • دوام كامل',
-                locEn: 'Sheraton, Cairo • Full-time',
-                reqAr: 'تنظيم قواعد بيانات المشاريع والوحدات والتنسيق مع المطورين العقاريين وفريق المبيعات.',
-                reqEn: 'Managing projects & units inventory databases and coordinating between developers and sales.'
-            }
-        ];
+        // Default jobs removed
+        const openJobs = [];
 
         // State
         let currentLang = 'ar';
@@ -892,23 +704,91 @@
         let projects = [];
         let units = [];
 
-        function loadData() {
-            try {
-                const sp = localStorage.getItem('nova_edge_mp_projects');
-                const su = localStorage.getItem('nova_edge_mp_units');
-                projects = sp ? JSON.parse(sp) : [...defaultProjects];
-                units = su ? JSON.parse(su) : [...defaultUnits];
-            } catch (e) {
-                projects = [...defaultProjects];
-                units = [...defaultUnits];
-            }
-        }
+        const offerMap = {
+            'sale': 'For Sale',
+            'rent': 'For Rent',
+            'resale': 'Resale',
+            'For Sale': 'For Sale',
+            'For Rent': 'For Rent',
+            'Resale': 'Resale'
+        };
 
-        function saveData() {
+        const statusMap = {
+            'ready': 'Ready to Move',
+            'under_construction': 'Under Construction',
+            'reserved': 'Reserved',
+            'sold': 'Sold',
+            'Ready to Move': 'Ready to Move',
+            'Under Construction': 'Under Construction',
+            'Reserved': 'Reserved',
+            'Sold': 'Sold'
+        };
+
+        const typeMap = {
+            'apartment': 'Apartment',
+            'villa': 'Villa',
+            'townhouse': 'Townhouse',
+            'duplex': 'Duplex',
+            'admin': 'Office',
+            'office': 'Office',
+            'commercial': 'Commercial'
+        };
+
+        async function loadData() {
             try {
-                localStorage.setItem('nova_edge_mp_projects', JSON.stringify(projects));
-                localStorage.setItem('nova_edge_mp_units', JSON.stringify(units));
-            } catch (e) {}
+                const [pRes, uRes] = await Promise.all([
+                    sb.from('projects').select('*').order('created_at', { ascending: false }),
+                    sb.from('units').select('*').order('created_at', { ascending: false })
+                ]);
+
+                projects = (pRes.data || []).map(p => ({
+                    id: p.id,
+                    titleAr: p.name_ar || '',
+                    titleEn: p.name_en || p.name_ar || '',
+                    location: p.area_en || p.area_ar || '',
+                    areaAr: p.area_ar || '',
+                    areaEn: p.area_en || p.area_ar || '',
+                    price: p.price ? Number(p.price).toLocaleString() + ' EGP' : '',
+                    deliveryAr: '',
+                    deliveryEn: '',
+                    paymentAr: '',
+                    paymentEn: '',
+                    descAr: p.desc_ar || '',
+                    descEn: p.desc_en || p.desc_ar || '',
+                    amenitiesAr: [],
+                    amenitiesEn: [],
+                    image: p.image_url || FALLBACK_IMG
+                }));
+
+                units = (uRes.data || []).map(u => ({
+                    id: u.id,
+                    projectId: u.project_id || '',
+                    code: 'NE-' + String(u.id).slice(0, 4).toUpperCase(),
+                    titleAr: u.title_ar || '',
+                    titleEn: u.title_en || u.title_ar || '',
+                    location: u.area_en || u.area_ar || '',
+                    areaAr: u.area_ar || '',
+                    areaEn: u.area_en || u.area_ar || '',
+                    offerType: offerMap[u.offer_type] || 'For Sale',
+                    status: statusMap[u.status] || 'Ready to Move',
+                    type: typeMap[(u.unit_type || '').toLowerCase()] || u.unit_type || 'Apartment',
+                    area: u.sqm || 0,
+                    beds: u.beds || 0,
+                    baths: u.baths || 0,
+                    finishingAr: '',
+                    finishingEn: '',
+                    price: u.price ? Number(u.price).toLocaleString() + ' EGP' : '',
+                    paymentAr: u.desc_ar || '',
+                    paymentEn: u.desc_en || u.desc_ar || '',
+                    image: (u.images && u.images.length) ? u.images[0] : FALLBACK_IMG,
+                    images: (u.images && u.images.length) ? u.images : [FALLBACK_IMG]
+                }));
+            } catch (e) {
+                console.error('Supabase load error:', e);
+                projects = [];
+                units = [];
+            }
+            navigateTo(currentPage);
         }
 
         // ==================== ROUTER ====================
@@ -918,7 +798,6 @@
             const target = document.getElementById('page-' + page);
             if (target) target.classList.add('active');
 
-            // Update Active Nav
             document.querySelectorAll('.nav-link').forEach(btn => {
                 const navKey = btn.getAttribute('data-nav');
                 const isMatch = navKey === page ||
@@ -1014,8 +893,11 @@
             'Sheraton': { ar: 'شيراتون / مصر الجديدة', en: 'Sheraton / Heliopolis' }
         };
 
-        function getLocationLabel(loc) {
-            return locationLabels[loc] ? locationLabels[loc][currentLang] : loc;
+        function getLocationLabel(item) {
+            if (typeof item === 'object' && item !== null) {
+                return currentLang === 'ar' ? (item.areaAr || item.location) : (item.areaEn || item.location);
+            }
+            return locationLabels[item] ? locationLabels[item][currentLang] : item;
         }
 
         function getOfferBadge(offer) {
@@ -1062,7 +944,7 @@
         function projectCardHTML(p) {
             const title = currentLang === 'ar' ? p.titleAr : (p.titleEn || p.titleAr);
             const delivery = currentLang === 'ar' ? (p.deliveryAr || '') : (p.deliveryEn || p.deliveryAr || '');
-            const loc = getLocationLabel(p.location);
+            const loc = getLocationLabel(p);
             const btnTxt = currentLang === 'ar' ? 'عرض تفاصيل المشروع' : 'View Project Details';
             const fromTxt = currentLang === 'ar' ? 'تبدأ من' : 'Starting From';
             return `
@@ -1076,8 +958,7 @@
                         <h3 class="text-lg font-extrabold text-obsidian leading-snug">${title}</h3>
                         <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                             <div>
-                                <span class="block text-[11px] text-slatebrand">${fromTxt}</span>
-                                <span class="font-en font-extrabold text-obsidian text-base">${p.price}</span>
+                                ${p.price ? `<span class="block text-[11px] text-slatebrand">${fromTxt}</span><span class="font-en font-extrabold text-obsidian text-base">${p.price}</span>` : ''}
                             </div>
                             <span class="bg-obsidian hover:bg-terracotta text-white text-xs font-bold px-3.5 py-2 rounded-[2px] transition-colors">${btnTxt}</span>
                         </div>
@@ -1088,7 +969,7 @@
 
         function unitCardHTML(u) {
             const title = currentLang === 'ar' ? u.titleAr : (u.titleEn || u.titleAr);
-            const loc = getLocationLabel(u.location);
+            const loc = getLocationLabel(u);
             const btnTxt = currentLang === 'ar' ? 'التفاصيل' : 'Details';
             return `
                 <article onclick="navigateTo('unit-detail', '${u.id}')" class="sharp-card cursor-pointer bg-white border border-gray-200 overflow-hidden flex flex-col">
@@ -1105,9 +986,9 @@
                             <div class="text-xs font-bold text-terracotta mb-1">${loc}</div>
                             <h3 class="text-base font-extrabold text-obsidian leading-snug">${title}</h3>
                             <div class="flex items-center gap-4 text-xs font-semibold text-slatebrand mt-3 pt-3 border-t border-gray-100 font-en">
-                                <span>${u.area} m²</span>
-                                <span>• ${u.beds} ${currentLang === 'ar' ? 'غرف' : 'Beds'}</span>
-                                <span>• ${u.baths} ${currentLang === 'ar' ? 'حمام' : 'Baths'}</span>
+                                ${u.area ? `<span>${u.area} m²</span>` : ''}
+                                ${u.beds ? `<span>• ${u.beds} ${currentLang === 'ar' ? 'غرف' : 'Beds'}</span>` : ''}
+                                ${u.baths ? `<span>• ${u.baths} ${currentLang === 'ar' ? 'حمام' : 'Baths'}</span>` : ''}
                             </div>
                         </div>
                         <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
@@ -1121,25 +1002,31 @@
 
         // ==================== PAGE RENDERERS ====================
         function renderHome() {
-            document.getElementById('homeProjectsGrid').innerHTML = projects.slice(0, 3).map(projectCardHTML).join('');
-            document.getElementById('homeUnitsGrid').innerHTML = units.slice(0, 3).map(unitCardHTML).join('');
+            const pGrid = document.getElementById('homeProjectsGrid');
+            const uGrid = document.getElementById('homeUnitsGrid');
+            pGrid.innerHTML = projects.length
+                ? projects.slice(0, 3).map(projectCardHTML).join('')
+                : `<div class="col-span-full text-center py-12 bg-surface border border-gray-200 rounded-[3px] font-bold text-slatebrand">${currentLang === 'ar' ? 'لا توجد مشاريع مضافة حالياً.' : 'No projects available yet.'}</div>`;
+            uGrid.innerHTML = units.length
+                ? units.slice(0, 3).map(unitCardHTML).join('')
+                : `<div class="col-span-full text-center py-12 bg-white border border-gray-200 rounded-[3px] font-bold text-slatebrand">${currentLang === 'ar' ? 'لا توجد وحدات مضافة حالياً.' : 'No units available yet.'}</div>`;
         }
 
         function renderProjectsPage() {
             const loc = document.getElementById('projFilterLocation').value;
             const custom = document.getElementById('projFilterCustom').value.trim().toLowerCase();
             const filtered = projects.filter(p => {
-                if (custom) {
-                    const locAr = (locationLabels[p.location]?.ar || p.location).toLowerCase();
-                    const locEn = (locationLabels[p.location]?.en || p.location).toLowerCase();
-                    const titleAll = `${p.titleAr} ${p.titleEn || ''}`.toLowerCase();
-                    return locAr.includes(custom) || locEn.includes(custom) || titleAll.includes(custom);
+                const areaAll = `${p.areaAr} ${p.areaEn} ${p.location} ${p.titleAr} ${p.titleEn}`.toLowerCase();
+                if (custom) return areaAll.includes(custom);
+                if (loc !== 'all') {
+                    const targetAr = (locationLabels[loc]?.ar || '').toLowerCase();
+                    return areaAll.includes(loc.toLowerCase()) || (targetAr && areaAll.includes(targetAr));
                 }
-                return loc === 'all' || p.location === loc;
+                return true;
             });
             document.getElementById('projectsPageGrid').innerHTML = filtered.length
                 ? filtered.map(projectCardHTML).join('')
-                : `<div class="col-span-full text-center py-12 bg-white border border-gray-200 rounded-[3px] font-bold text-slatebrand">${currentLang === 'ar' ? 'لا توجد مشاريع مطابقة' : 'No matching projects found'}</div>`;
+                : `<div class="col-span-full text-center py-12 bg-white border border-gray-200 rounded-[3px] font-bold text-slatebrand">${currentLang === 'ar' ? 'لا توجد مشاريع مطابقة حالياً' : 'No matching projects found'}</div>`;
         }
 
         function resetProjectsFilter() {
@@ -1153,11 +1040,8 @@
             if (!p) return;
             const title = currentLang === 'ar' ? p.titleAr : (p.titleEn || p.titleAr);
             const desc = currentLang === 'ar' ? p.descAr : (p.descEn || p.descAr);
-            const delivery = currentLang === 'ar' ? (p.deliveryAr || '') : (p.deliveryEn || p.deliveryAr || '');
-            const payment = currentLang === 'ar' ? (p.paymentAr || '') : (p.paymentEn || p.paymentAr || '');
-            const amenities = currentLang === 'ar' ? (p.amenitiesAr || []) : (p.amenitiesEn || p.amenitiesAr || []);
-            const loc = getLocationLabel(p.location);
-            const projectUnits = units.filter(u => u.projectId === p.id || u.location === p.location);
+            const loc = getLocationLabel(p);
+            const projectUnits = units.filter(u => u.projectId === p.id);
             const waText = encodeURIComponent(`مرحباً NOVA EDGE، أستفسر عن مشروع: ${title}`);
 
             document.getElementById('projectDetailContainer').innerHTML = `
@@ -1173,7 +1057,6 @@
                         <h1 class="text-2xl sm:text-4xl font-black">${title}</h1>
                         <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-bold">
                             <span class="bg-white/15 px-3 py-1 rounded-[2px]">${loc}</span>
-                            ${delivery ? `<span class="bg-terracotta px-3 py-1 rounded-[2px]">${delivery}</span>` : ''}
                         </div>
                     </div>
                 </div>
@@ -1184,23 +1067,11 @@
                             <img src="${p.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full h-72 sm:h-96 object-cover rounded-[3px] shadow-sm">
                             <div class="bg-white p-6 rounded-[3px] border border-gray-200">
                                 <h2 class="text-xl font-black text-obsidian mb-3">${currentLang === 'ar' ? 'نبذة عن المشروع' : 'Project Overview'}</h2>
-                                <p class="text-sm text-slatebrand leading-relaxed">${desc}</p>
+                                <p class="text-sm text-slatebrand leading-relaxed whitespace-pre-line">${desc}</p>
                             </div>
-                            ${amenities.length ? `
-                            <div class="bg-white p-6 rounded-[3px] border border-gray-200">
-                                <h2 class="text-xl font-black text-obsidian mb-4">${currentLang === 'ar' ? 'المميزات والخدمات' : 'Amenities & Features'}</h2>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    ${amenities.map(a => `<div class="flex items-center gap-2 text-sm font-semibold text-obsidian"><span class="w-2 h-2 bg-terracotta inline-block"></span><span>${a}</span></div>`).join('')}
-                                </div>
-                            </div>` : ''}
                         </div>
 
                         <div class="lg:col-span-4 bg-white p-6 rounded-[3px] border border-gray-200 shadow-sm space-y-5 sticky top-24">
-                            <div>
-                                <span class="text-xs text-slatebrand">${currentLang === 'ar' ? 'تبدأ الأسعار من' : 'Starting Price'}</span>
-                                <div class="text-2xl font-black text-obsidian font-en mt-1">${p.price}</div>
-                            </div>
-                            ${payment ? `<div class="p-3.5 bg-surface border border-gray-200 rounded-[2px] text-xs font-bold text-obsidian">${payment}</div>` : ''}
                             <div class="space-y-2.5 pt-2">
                                 <a href="https://wa.me/${WHATSAPP_PRIMARY}?text=${waText}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-[2px]">
                                     ${currentLang === 'ar' ? 'استفسر عبر واتساب' : 'WhatsApp Inquiry'}
@@ -1217,7 +1088,7 @@
 
                     ${projectUnits.length ? `
                     <div class="pt-6 border-t border-gray-200">
-                        <h2 class="text-2xl font-black text-obsidian mb-6">${currentLang === 'ar' ? 'الوحدات المتاحة في هذا المشروع / المنطقة' : 'Available Units in This Project / Area'}</h2>
+                        <h2 class="text-2xl font-black text-obsidian mb-6">${currentLang === 'ar' ? 'الوحدات المتاحة في هذا المشروع' : 'Available Units in This Project'}</h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             ${projectUnits.map(unitCardHTML).join('')}
                         </div>
@@ -1238,13 +1109,12 @@
                 if (statusFilter !== 'all' && u.status !== statusFilter) return false;
                 if (typeFilter !== 'all' && u.type !== typeFilter) return false;
 
+                const areaAll = `${u.areaAr} ${u.areaEn} ${u.location} ${u.titleAr} ${u.titleEn} ${u.code}`.toLowerCase();
                 if (customLoc) {
-                    const locAr = (locationLabels[u.location]?.ar || u.location).toLowerCase();
-                    const locEn = (locationLabels[u.location]?.en || u.location).toLowerCase();
-                    const titleAll = `${u.titleAr} ${u.titleEn || ''} ${u.code}`.toLowerCase();
-                    if (!locAr.includes(customLoc) && !locEn.includes(customLoc) && !titleAll.includes(customLoc)) return false;
+                    if (!areaAll.includes(customLoc)) return false;
                 } else if (locFilter !== 'all' && locFilter !== 'other') {
-                    if (u.location !== locFilter) return false;
+                    const targetAr = (locationLabels[locFilter]?.ar || '').toLowerCase();
+                    if (!areaAll.includes(locFilter.toLowerCase()) && !(targetAr && areaAll.includes(targetAr))) return false;
                 }
                 return true;
             });
@@ -1266,9 +1136,9 @@
             const u = units.find(item => item.id === id) || units[0];
             if (!u) return;
             const title = currentLang === 'ar' ? u.titleAr : (u.titleEn || u.titleAr);
-            const loc = getLocationLabel(u.location);
-            const payment = currentLang === 'ar' ? (u.paymentAr || '') : (u.paymentEn || u.paymentAr || '');
-            const finishing = currentLang === 'ar' ? (u.finishingAr || 'نصف تشطيب') : (u.finishingEn || 'Semi-Finished');
+            const loc = getLocationLabel(u);
+            const desc = currentLang === 'ar' ? (u.paymentAr || '') : (u.paymentEn || u.paymentAr || '');
+            const imgs = (u.images && u.images.length) ? u.images : [u.image || FALLBACK_IMG];
             const waText = encodeURIComponent(`مرحباً NOVA EDGE، أستفسر عن الوحدة كود (${u.code}) - ${u.titleAr} في ${loc}`);
 
             document.getElementById('unitDetailContainer').innerHTML = `
@@ -1293,10 +1163,16 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         <div class="lg:col-span-8 space-y-6">
-                            <img src="${u.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full h-72 sm:h-[420px] object-cover rounded-[3px] shadow-sm">
+                            <div>
+                                <img id="unitMainImg" src="${imgs[0]}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full h-72 sm:h-[420px] object-cover rounded-[3px] shadow-sm">
+                                ${imgs.length > 1 ? `
+                                <div class="flex gap-2 mt-3 overflow-x-auto">
+                                    ${imgs.map(src => `<img src="${src}" onclick="document.getElementById('unitMainImg').src='${src}'" class="w-20 h-16 object-cover rounded-[2px] cursor-pointer border-2 border-transparent hover:border-terracotta">`).join('')}
+                                </div>` : ''}
+                            </div>
                             <div class="bg-white p-6 rounded-[3px] border border-gray-200">
                                 <h2 class="text-lg font-black text-obsidian mb-4">${currentLang === 'ar' ? 'مواصفات الوحدة' : 'Unit Specifications'}</h2>
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
                                     <div class="bg-surface p-3.5 rounded-[2px]">
                                         <div class="text-xs text-slatebrand">${currentLang === 'ar' ? 'المساحة' : 'Area'}</div>
                                         <div class="font-en font-black text-obsidian text-lg mt-1">${u.area} m²</div>
@@ -1309,11 +1185,8 @@
                                         <div class="text-xs text-slatebrand">${currentLang === 'ar' ? 'الحمامات' : 'Bathrooms'}</div>
                                         <div class="font-en font-black text-obsidian text-lg mt-1">${u.baths}</div>
                                     </div>
-                                    <div class="bg-surface p-3.5 rounded-[2px]">
-                                        <div class="text-xs text-slatebrand">${currentLang === 'ar' ? 'التشطيب' : 'Finishing'}</div>
-                                        <div class="font-bold text-obsidian text-xs mt-2">${finishing}</div>
-                                    </div>
                                 </div>
+                                ${desc ? `<p class="text-sm text-slatebrand leading-relaxed mt-5 whitespace-pre-line">${desc}</p>` : ''}
                             </div>
                         </div>
 
@@ -1322,7 +1195,6 @@
                                 <div class="text-xs font-bold text-terracotta mb-1">${loc}</div>
                                 <div class="text-2xl font-black text-obsidian font-en">${u.price}</div>
                             </div>
-                            ${payment ? `<div class="p-3.5 bg-surface border border-gray-200 rounded-[2px] text-xs font-bold text-obsidian">${payment}</div>` : ''}
                             <div class="space-y-2.5 pt-2">
                                 <a href="https://wa.me/${WHATSAPP_PRIMARY}?text=${waText}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-[2px]">
                                     ${currentLang === 'ar' ? 'استفسر عن الوحدة واتساب' : 'WhatsApp Unit Inquiry'}
@@ -1341,8 +1213,13 @@
         }
 
         function renderCareers() {
+            const container = document.getElementById('careersList');
+            if (!openJobs.length) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-[3px] border border-gray-200 text-center text-sm font-bold text-slatebrand">${currentLang === 'ar' ? 'لا توجد وظائف معلنة حالياً، يمكنك إرسال بياناتك وسيرتك الذاتية عبر النموذج وسنتواصل معك عند توفر فرص مناسبة.' : 'No open positions listed right now. Feel free to submit your CV via the form and our HR team will reach out.'}</div>`;
+                return;
+            }
             const btnText = currentLang === 'ar' ? 'قدم الآن' : 'Apply Now';
-            document.getElementById('careersList').innerHTML = openJobs.map(j => `
+            container.innerHTML = openJobs.map(j => `
                 <div class="bg-white p-6 rounded-[3px] border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h3 class="text-lg font-extrabold text-obsidian">${currentLang === 'ar' ? j.titleAr : j.titleEn}</h3>
@@ -1366,11 +1243,25 @@
         function handleCareerSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('appName').value.trim();
+            const phone = document.getElementById('appPhone').value.trim();
+            const email = document.getElementById('appEmail').value.trim();
             const pos = document.getElementById('appPosition').value;
+            const exp = document.getElementById('appExp').value;
+            const cv = document.getElementById('appCvLink').value.trim();
+            const notes = document.getElementById('appNotes').value.trim();
+            const text = encodeURIComponent(`طلب توظيف من موقع NOVA EDGE:
+الاسم: ${name}
+الموبايل: ${phone}
+الإيميل: ${email}
+الوظيفة: ${pos}
+سنوات الخبرة: ${exp}
+رابط CV: ${cv || '-'}
+ملاحظات: ${notes || '-'}`);
+            window.open(`https://wa.me/${WHATSAPP_PRIMARY}?text=${text}`, '_blank', 'noopener,noreferrer');
             e.target.reset();
             showToast(currentLang === 'ar'
-                ? `شكراً ${name}! تم استلام طلبك لوظيفة (${pos}) بنجاح.`
-                : `Thank you ${name}! Your application for (${pos}) has been received.`);
+                ? `شكراً ${name}! تم تجهيز طلب التوظيف عبر واتساب.`
+                : `Thank you ${name}! Your job application is ready on WhatsApp.`);
         }
 
         // ==================== SEARCH & FILTER HELPERS ====================
@@ -1418,7 +1309,10 @@
             const name = document.getElementById('leadName').value.trim();
             const phone = document.getElementById('leadPhone').value.trim();
             const msg = document.getElementById('leadMessage').value.trim();
-            const text = encodeURIComponent(`طلب استشارة عقارية من موقع NOVA EDGE:\nالاسم: ${name}\nالموبايل: ${phone}\nالتفاصيل: ${msg || 'أرغب في معرفة العروض المتاحة'}`);
+            const text = encodeURIComponent(`طلب استشارة عقارية من موقع NOVA EDGE:
+الاسم: ${name}
+الموبايل: ${phone}
+التفاصيل: ${msg || 'أرغب في معرفة العروض المتاحة'}`);
             window.open(`https://wa.me/${WHATSAPP_PRIMARY}?text=${text}`, '_blank', 'noopener,noreferrer');
             e.target.reset();
             showToast(currentLang === 'ar' ? 'تم تجهيز رسالتك على واتساب بنجاح' : 'Your WhatsApp inquiry is ready');
@@ -1437,7 +1331,6 @@
         // Init
         window.addEventListener('DOMContentLoaded', () => {
             loadData();
-            navigateTo('home');
         });
     </script>
 </body>
