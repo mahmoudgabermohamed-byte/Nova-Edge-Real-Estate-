@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA EDGE REAL ESTATE | نوفا إيدج للاستثمار والتطوير العقاري</title>
+
+    <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#1A1D1F',
+                        terracotta: '#B84A00',
+                        'terracotta-dark': '#9A3D00',
+                        'terracotta-light': '#FDF3EC',
+                        surface: '#F7F7F5',
+                        slatebrand: '#64748B'
+                    },
+                    fontFamily: {
+                        ar: ['Cairo', 'system-ui', 'sans-serif'],
+                        en: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', system-ui, sans-serif;
+            background-color: #F7F7F5;
+            color: #1A1D1F;
+            overflow-x: hidden;
+        }
+        html[dir="ltr"] body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(125deg, rgba(26, 29, 31, 0.93) 0%, rgba(26, 29, 31, 0.78) 58%, rgba(184, 74, 0, 0.35) 100%),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        }
+        .page-banner {
+            background: linear-gradient(115deg, rgba(26, 29, 31, 0.95) 0%, rgba(26, 29, 31, 0.85) 65%, rgba(184, 74, 0, 0.38) 100%);
+        }
+        .sharp-card {
+            border-radius: 3px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .sharp-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px -12px rgba(26, 29, 31, 0.16);
+        }
+        .page-view {
+            display: none;
+            animation: fadeIn 0.22s ease-out;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active-nav {
+            color: #B84A00;
+            position: relative;
+        }
+        .nav-link.active-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #B84A00;
+        }
+        .toast-enter {
+            animation: slideUp 0.25s ease-out forwards;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-terracotta selection:text-white">
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- Brand Logo (Always LTR to prevent mirroring in RTL mode) -->
+                <button onclick="navigateTo('home')" dir="ltr" class="flex items-center gap-3 shrink-0 text-left group">
+                    <svg class="w-12 h-10 shrink-0" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" dir="ltr" aria-label="NOVA EDGE Logo">
+                        <!-- Left charcoal piece -->
+                        <polygon points="10,12 10,92 35,72 35,44 65,78 78,78" fill="#1B1F22"/>
+                        <!-- Middle copper-orange diagonal ribbon -->
+                        <polygon points="28,18 52,18 110,88 86,88" fill="#B84A00"/>
+                        <!-- Right charcoal piece -->
+                        <polygon points="84,26 110,8 110,80 84,50" fill="#1B1F22"/>
+                    </svg>
+                    <div class="flex flex-col leading-none" dir="ltr">
+                        <div class="font-en font-extrabold text-lg sm:text-xl tracking-wider text-obsidian flex items-center gap-1.5">
+                            <span class="inline-flex items-baseline">
+                                <span>NOV</span>
+                                <span class="relative inline-flex items-center justify-center mx-[0.5px]" aria-label="A">
+                                    <svg class="w-[0.78em] h-[0.78em] inline-block translate-y-[0.04em]" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 1L23 21H18.4L12 9.2L5.6 21H1L12 1Z" fill="#1B1F22"/>
+                                        <polygon points="12,12.5 16.2,21 7.8,21" fill="#B84A00"/>
+                                    </svg>
+                                </span>
+                            </span>
+                            <span>EDGE</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span class="h-[1.5px] w-3.5 bg-terracotta inline-block"></span>
+                            <span class="font-en text-[9px] tracking-[0.24em] text-slatebrand font-bold uppercase">REAL ESTATE</span>
+                            <span class="h-[1.5px] w-3.5 bg-terracotta inline-block"></span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation (Customer Facing Only - No Admin Button) -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-obsidian">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link hover:text-terracotta transition-colors" data-i18n="navHome">الرئيسية</button>
+                    <button onclick="navigateTo('projects')" data-nav="projects" class="nav-link hover:text-terracotta transition-colors" data-i18n="navProjects">المشاريع</button>
+                    <button onclick="navigateTo('units')" data-nav="units" class="nav-link hover:text-terracotta transition-colors" data-i18n="navUnits">الوحدات المتاحة</button>
+                    <button onclick="navigateTo('careers')" data-nav="careers" class="nav-link hover:text-terracotta transition-colors" data-i18n="navCareers">الوظائف</button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link hover:text-terracotta transition-colors" data-i18n="navContact">تواصل معنا</button>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/NovaEdgeEgypt/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Nova Edge on Facebook"
+                       class="inline-flex items-center justify-center w-9 h-9 border border-gray-300 text-obsidian hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white transition-all rounded-[2px]">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+
+                    <!-- Language Toggle -->
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3 py-2 text-xs sm:text-sm font-bold border border-gray-300 text-obsidian hover:border-obsidian hover:bg-obsidian hover:text-white transition-all rounded-[2px] font-en">
+                        EN
+                    </button>
+
+                    <!-- Direct Call CTA (Desktop) -->
+                    <a href="tel:+201154926008" class="hidden sm:inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-[2px] transition-colors">
+                        <span class="font-en">01154926008</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-gray-300 rounded-[2px] text-obsidian">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-2 shadow-md">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-start px-3 py-2.5 text-sm font-bold text-obsidian hover:bg-surface rounded-[2px]" data-i18n="navHome">الرئيسية</button>
+            <button onclick="navigateTo('projects'); toggleMobileMenu()" class="block w-full text-start px-3 py-2.5 text-sm font-bold text-obsidian hover:bg-surface rounded-[2px]" data-i18n="navProjects">المشاريع</button>
+            <button onclick="navigateTo('units'); toggleMobileMenu()" class="block w-full text-start px-3 py-2.5 text-sm font-bold text-obsidian hover:bg-surface rounded-[2px]" data-i18n="navUnits">الوحدات المتاحة</button>
+            <button onclick="navigateTo('careers'); toggleMobileMenu()" class="block w-full text-start px-3 py-2.5 text-sm font-bold text-obsidian hover:bg-surface rounded-[2px]" data-i18n="navCareers">الوظائف</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-start px-3 py-2.5 text-sm font-bold text-obsidian hover:bg-surface rounded-[2px]" data-i18n="navContact">تواصل معنا</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN ROUTER CONTAINER ==================== -->
+    <main class="flex-1">
+
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <section id="page-home" class="page-view active">
+            <!-- Hero -->
+            <div class="hero-bg relative text-white pt-14 pb-20 sm:pt-20 sm:pb-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-[2px] text-xs font-bold tracking-wide mb-5">
+                            <span class="w-2 h-2 bg-terracotta inline-block"></span>
+                            <span data-i18n="heroBadge">استثمار عقاري برؤية معمارية حادة</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight mb-5" data-i18n="heroTitle">
+                            امتلك أو استأجر وحدتك في أرقى المشاريع العقارية بمصر
+                        </h1>
+                        <p class="text-gray-200 text-base sm:text-lg leading-relaxed mb-9 max-w-2xl" data-i18n="heroSubtitle">
+                            نوفا إيدج تقدم لك نخبة من الوحدات السكنية والتجارية والإدارية (شراء، إيجار، وإعادة بيع) بأفضل أنظمة السداد في القاهرة الجديدة، الشيخ زايد، 6 أكتوبر، العاصمة الإدارية، والساحل الشمالي.
+                        </p>
+                    </div>
+
+                    <!-- Quick Search Bar -> Navigates to Units Page -->
+                    <div class="bg-white text-obsidian p-4 sm:p-6 rounded-[3px] shadow-2xl border-t-4 border-terracotta max-w-5xl">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                            <!-- Deal / Offer Type -->
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-slatebrand uppercase mb-1.5" data-i18n="offerLabel">نوع العرض</label>
+                                <select id="heroOffer" class="w-full bg-surface border border-gray-300 text-obsidian text-sm font-bold px-3.5 py-3 rounded-[2px] focus:outline-none focus:border-terracotta">
+                                    <option value="all" data-i18n="offerAll">الكل (بيع / إيجار)</option>
+                                    <option value="For Sale" data-i18n="offerSale">للبيع (شراء)</option>
+                                    <option value="For Rent" data-i18n="offerRent">للإيجار</option>
+                                    <option value="Resale" data-i18n="offerResale">إعادة بيع (Resale)</option>
+                                </select>
+                            </div>
+
+                            <!-- Area Selector + Custom Input -->
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-slatebrand uppercase mb-1.5" data-i18n="searchLocationLabel">المنطقة / الموقع</label>
+                                <select id="heroLocation" onchange="toggleCustomInput('heroCustomLocation', this.value)" class="w-full bg-surface border border-gray-300 text-obsidian text-sm font-bold px-3.5 py-3 rounded-[2px] focus:outline-none focus:border-terracotta">
+                                    <option value="all" data-i18n="locAll">جميع المناطق</option>
+                                    <option value="New Cairo" data-i18n="locNewCairo">التجمع الخامس</option>
+                                    <option value="Sheikh Zayed" data-i18n="locZayed">الشيخ زايد</option>
+                                    <option value="6th of October" data-i18n="locOctober">6 أكتوبر</option>
+                                    <option value="New Capital" data-i18n="locNewCapital">العاصمة الإدارية</option>
+                                    <option value="North Coast" data-i18n="locNorthCoast">الساحل الشمالي</option>
+                                    <option value="Sheraton" data-i18n="locSheraton">شيراتون / مصر الجديدة</option>
+                                    <option value="other" data-i18n="locOther">منطقة أخرى...</option>
+                                </select>
+                                <input type="text" id="heroCustomLocation" placeholder="اكتب اسم المنطقة..." class="hidden mt-2 w-full bg-white border border-terracotta text-obsidian text-sm font-semibold px-3.5 py-2.5 rounded-[2px] focus:outline-none">
+                            </div>
+
+                            <!-- Property Type -->
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-slatebrand uppercase mb-1.5" data-i18n="searchTypeLabel">نوع الوحدة</label>
+                                <select id="heroType" class="w-full bg-surface border border-gray-300 text-obsidian text-sm font-bold px-3.5 py-3 rounded-[2px] focus:outline-none focus:border-terracotta">
+                                    <option value="all" data-i18n="typeAll">الكل</option>
+                                    <option value="Apartment" data-i18n="typeApartment">شقة</option>
+                                    <option value="Villa" data-i18n="typeVilla">فيلا</option>
+                                    <option value="Townhouse" data-i18n="typeTownhouse">تاون هاوس</option>
+                                    <option value="Duplex" data-i18n="typeDuplex">دوبلكس</option>
+                                    <option value="Office" data-i18n="typeOffice">مكتب إداري</option>
+                                    <option value="Commercial" data-i18n="typeCommercial">محل تجاري</option>
+                                </select>
+                            </div>
+
+                            <!-- Search Button -->
+                            <div class="md:col-span-2">
+                                <button onclick="applyHeroSearch()" class="w-full bg-obsidian hover:bg-terracotta text-white font-bold text-sm py-3 px-4 rounded-[2px] transition-colors flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                                    <span data-i18n="searchBtn">بحث</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Projects Preview (3 Cards) -->
+            <div class="py-16 bg-white border-b border-gray-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div>
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-terracotta" data-i18n="projectsTag">محفظة المشاريع</span>
+                            <h2 class="text-2xl sm:text-4xl font-black text-obsidian mt-1" data-i18n="projectsTitle">أبرز المشاريع العقارية</h2>
+                        </div>
+                        <button onclick="navigateTo('projects')" class="self-start sm:self-auto bg-obsidian hover:bg-terracotta text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-[2px] transition-colors" data-i18n="viewAllProjects">
+                            عرض جميع المشاريع
+                        </button>
+                    </div>
+                    <div id="homeProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- Featured Units Preview (3 Cards) -->
+            <div class="py-16 bg-surface">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div>
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-terracotta" data-i18n="unitsTag">بيع • إيجار • إعادة بيع</span>
+                            <h2 class="text-2xl sm:text-4xl font-black text-obsidian mt-1" data-i18n="featuredUnitsTitle">أحدث الوحدات المميزة</h2>
+                        </div>
+                        <button onclick="navigateTo('units')" class="self-start sm:self-auto bg-obsidian hover:bg-terracotta text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-[2px] transition-colors" data-i18n="viewAllUnits">
+                            عرض جميع الوحدات
+                        </button>
+                    </div>
+                    <div id="homeUnitsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- Why Nova Edge Stats & CTA -->
+            <div class="bg-obsidian text-white py-14 border-t-4 border-terracotta">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center mb-12">
+                        <div>
+                            <div class="text-3xl sm:text-4xl font-black text-terracotta font-en">+45</div>
+                            <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="statProjects">مشروع عقاري متميز</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl sm:text-4xl font-black text-white font-en">+1,200</div>
+                            <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="statClients">عميل ومستثمر سعيد</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl sm:text-4xl font-black text-terracotta font-en">10%</div>
+                            <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="statDown">مقدمات تبدأ من</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl sm:text-4xl font-black text-white font-en">8-10</div>
+                            <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="statYears">سنوات تقسيط مرنة</div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-[3px] flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-black" data-i18n="ctaTitle">هل تبحث عن استشارة عقارية أو فرصة عمل في نوفا إيدج؟</h3>
+                            <p class="text-sm text-gray-300 mt-1" data-i18n="ctaSub">فريقنا جاهز لمساعدتك في اختيار الوحدة الأنسب أو انضم لفريقنا المتميز اليوم.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 shrink-0">
+                            <button onclick="navigateTo('contact')" class="bg-terracotta hover:bg-terracotta-dark text-white text-sm font-bold px-6 py-3 rounded-[2px]" data-i18n="navContact">تواصل معنا</button>
+                            <button onclick="navigateTo('careers')" class="bg-white text-obsidian hover:bg-gray-200 text-sm font-bold px-6 py-3 rounded-[2px]" data-i18n="joinTeamBtn">انضم لفريقنا</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: PROJECTS ==================== -->
+        <section id="page-projects" class="page-view">
+            <div class="page-banner text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-xs text-gray-300 mb-2 flex items-center gap-2">
+                        <button onclick="navigateTo('home')" class="hover:text-terracotta" data-i18n="navHome">الرئيسية</button>
+                        <span>/</span>
+                        <span class="text-terracotta font-bold" data-i18n="navProjects">المشاريع</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-black" data-i18n="projectsTitle">أبرز المشاريع العقارية</h1>
+                    <p class="text-sm text-gray-300 mt-2 max-w-2xl" data-i18n="projectsPageSub">تصفح أحدث المشاريع السكنية والتجارية والساحلية المختارة بعناية من نوفا إيدج.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Area Filter -->
+                <div class="bg-white p-4 rounded-[3px] border border-gray-200 shadow-sm mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <select id="projFilterLocation" onchange="renderProjectsPage()" class="w-full bg-surface border border-gray-300 text-obsidian text-sm font-bold px-3.5 py-2.5 rounded-[2px]">
+                        <option value="all" data-i18n="locAll">جميع المناطق</option>
+                        <option value="New Cairo" data-i18n="locNewCairo">التجمع الخامس</option>
+                        <option value="Sheikh Zayed" data-i18n="locZayed">الشيخ زايد</option>
+                        <option value="6th of October" data-i18n="locOctober">6 أكتوبر</option>
+                        <option value="New Capital" data-i18n="locNewCapital">العاصمة الإدارية</option>
+                        <option value="North Coast" data-i18n="locNorthCoast">الساحل الشمالي</option>
+                        <option value="Sheraton" data-i18n="locSheraton">شيراتون / مصر الجديدة</option>
+                    </select>
+                    <input type="text" id="projFilterCustom" oninput="renderProjectsPage()" placeholder="أو اكتب أي منطقة أخرى..." class="w-full bg-surface border border-gray-300 text-obsidian text-sm font-semibold px-3.5 py-2.5 rounded-[2px] focus:bg-white focus:border-terracotta focus:outline-none">
+                    <button onclick="resetProjectsFilter()" class="bg-obsidian hover:bg-terracotta text-white text-sm font-bold px-4 py-2.5 rounded-[2px] transition-colors" data-i18n="resetFilters">إعادة تعيين الفلاتر</button>
+                </div>
+
+                <div id="projectsPageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: PROJECT DETAILS ==================== -->
+        <section id="page-project-detail" class="page-view">
+            <div id="projectDetailContainer"></div>
+        </section>
+
+        <!-- ==================== PAGE 4: UNITS ==================== -->
+        <section id="page-units" class="page-view">
+            <div class="page-banner text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-xs text-gray-300 mb-2 flex items-center gap-2">
+                        <button onclick="navigateTo('home')" class="hover:text-terracotta" data-i18n="navHome">الرئيسية</button>
+                        <span>/</span>
+                        <span class="text-terracotta font-bold" data-i18n="navUnits">الوحدات المتاحة</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <h1 class="text-3xl sm:text-4xl font-black" data-i18n="unitsTitle">الوحدات المتاحة</h1>
+                        <span id="unitsCountBadge" class="bg-terracotta text-white text-xs font-bold px-3 py-1 rounded-[2px] font-en">0</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-2 max-w-2xl" data-i18n="unitsPageSub">ابحث وفلتر حسب نوع العرض (شراء، إيجار، إعادة بيع)، حالة التسليم، نوع الوحدة، والمنطقة.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <!-- Comprehensive Filter Bar -->
+                <div class="bg-white p-4 sm:p-5 rounded-[3px] border border-gray-200 shadow-sm mb-8 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <!-- Offer Type -->
+                        <select id="filterOffer" onchange="renderUnitsPage()" class="w-full bg-surface border border-gray-300 text-obsidian text-xs sm:text-sm font-bold px-3 py-2.5 rounded-[2px]">
+                            <option value="all" data-i18n="offerAll">الكل (بيع / إيجار)</option>
+                            <option value="For Sale" data-i18n="offerSale">للبيع (شراء)</option>
+                            <option value="For Rent" data-i18n="offerRent">للإيجار</option>
+                            <option value="Resale" data-i18n="offerResale">إعادة بيع (Resale)</option>
+                        </select>
+
+                        <!-- Delivery / Availability Status -->
+                        <select id="filterStatus" onchange="renderUnitsPage()" class="w-full bg-surface border border-gray-300 text-obsidian text-xs sm:text-sm font-bold px-3 py-2.5 rounded-[2px]">
+                            <option value="all" data-i18n="statusAll">كل حالات التسليم</option>
+                            <option value="Ready to Move" data-i18n="statusReady">متاح - استلام فوري</option>
+                            <option value="Under Construction" data-i18n="statusConstruction">متاح - تحت الإنشاء</option>
+                            <option value="Reserved" data-i18n="statusReserved">محجوز</option>
+                            <option value="Sold" data-i18n="statusSold">تم البيع</option>
+                        </select>
+
+                        <!-- Property Type -->
+                        <select id="filterType" onchange="renderUnitsPage()" class="w-full bg-surface border border-gray-300 text-obsidian text-xs sm:text-sm font-bold px-3 py-2.5 rounded-[2px]">
+                            <option value="all" data-i18n="typeAll">كل الأنواع</option>
+                            <option value="Apartment" data-i18n="typeApartment">شقة</option>
+                            <option value="Villa" data-i18n="typeVilla">فيلا</option>
+                            <option value="Townhouse" data-i18n="typeTownhouse">تاون هاوس</option>
+                            <option value="Duplex" data-i18n="typeDuplex">دوبلكس</option>
+                            <option value="Office" data-i18n="typeOffice">مكتب إداري</option>
+                            <option value="Commercial" data-i18n="typeCommercial">محل تجاري</option>
+                        </select>
+
+                        <!-- Area Select -->
+                        <select id="filterLocation" onchange="handleUnitsLocationSelect(this.value)" class="w-full bg-surface border border-gray-300 text-obsidian text-xs sm:text-sm font-bold px-3 py-2.5 rounded-[2px]">
+                            <option value="all" data-i18n="locAll">جميع المناطق</option>
+                            <option value="New Cairo" data-i18n="locNewCairo">التجمع الخامس</option>
+                            <option value="Sheikh Zayed" data-i18n="locZayed">الشيخ زايد</option>
+                            <option value="6th of October" data-i18n="locOctober">6 أكتوبر</option>
+                            <option value="New Capital" data-i18n="locNewCapital">العاصمة الإدارية</option>
+                            <option value="North Coast" data-i18n="locNorthCoast">الساحل الشمالي</option>
+                            <option value="Sheraton" data-i18n="locSheraton">شيراتون / مصر الجديدة</option>
+                            <option value="other" data-i18n="locOther">منطقة أخرى...</option>
+                        </select>
+
+                        <!-- Custom Area Free Text -->
+                        <input type="text" id="filterCustomLocation" oninput="renderUnitsPage()" placeholder="اكتب أي منطقة أخرى..." class="w-full bg-surface border border-gray-300 text-obsidian text-xs sm:text-sm font-semibold px-3 py-2.5 rounded-[2px] focus:bg-white focus:border-terracotta focus:outline-none">
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="resetUnitsFilters()" class="text-xs font-bold text-slatebrand hover:text-terracotta underline" data-i18n="resetFilters">إعادة تعيين الفلاتر</button>
+                    </div>
+                </div>
+
+                <!-- Units Grid -->
+                <div id="unitsPageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- Empty State -->
+                <div id="unitsEmptyState" class="hidden text-center py-14 bg-white border border-gray-200 rounded-[3px]">
+                    <p class="text-obsidian font-bold text-lg mb-2" data-i18n="noUnitsFound">لا توجد وحدات مطابقة لبحثك حالياً</p>
+                    <p class="text-slatebrand text-sm mb-5" data-i18n="noUnitsHint">جرب تغيير الفلاتر لعرض جميع الوحدات المتاحة.</p>
+                    <button onclick="resetUnitsFilters()" class="bg-terracotta hover:bg-terracotta-dark text-white text-sm font-bold px-5 py-2.5 rounded-[2px]" data-i18n="resetFilters">إعادة تعيين الفلاتر</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 5: UNIT DETAILS ==================== -->
+        <section id="page-unit-detail" class="page-view">
+            <div id="unitDetailContainer"></div>
+        </section>
+
+        <!-- ==================== PAGE 6: CAREERS ==================== -->
+        <section id="page-careers" class="page-view">
+            <div class="page-banner text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-xs text-gray-300 mb-2 flex items-center gap-2">
+                        <button onclick="navigateTo('home')" class="hover:text-terracotta" data-i18n="navHome">الرئيسية</button>
+                        <span>/</span>
+                        <span class="text-terracotta font-bold" data-i18n="navCareers">الوظائف</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-black" data-i18n="careersTitle">انضم لفريق نوفا إيدج</h1>
+                    <p class="text-sm text-gray-300 mt-2 max-w-2xl" data-i18n="careersSub">نبني مسيرة مهنية ناجحة في السوق العقاري المصري. اكتشف الوظائف المتاحة وقدم الآن.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Culture Highlights -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-white p-6 border-t-4 border-terracotta rounded-[3px] shadow-sm">
+                        <h3 class="font-black text-obsidian text-lg mb-2" data-i18n="cult1Title">عمولات وحوافز تنافسية</h3>
+                        <p class="text-sm text-slatebrand" data-i18n="cult1Desc">هيكل رواتب وعمولات مجزي جداً يقدّر الأداء العالي ويحفز على تحقيق الأهداف.</p>
+                    </div>
+                    <div class="bg-white p-6 border-t-4 border-obsidian rounded-[3px] shadow-sm">
+                        <h3 class="font-black text-obsidian text-lg mb-2" data-i18n="cult2Title">تدريب وتطوير مستمر</h3>
+                        <p class="text-sm text-slatebrand" data-i18n="cult2Desc">برامج تدريبية احترافية في المبيعات العقارية والتفاوض والتسويق الرقمي.</p>
+                    </div>
+                    <div class="bg-white p-6 border-t-4 border-terracotta rounded-[3px] shadow-sm">
+                        <h3 class="font-black text-obsidian text-lg mb-2" data-i18n="cult3Title">بيئة عمل احترافية</h3>
+                        <p class="text-sm text-slatebrand" data-i18n="cult3Desc">مقر حديث في شيراتون النزهة وفريق متعاون يدعم النمو الوظيفي السريع.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Open Positions -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <h2 class="text-2xl font-black text-obsidian mb-4" data-i18n="openPositionsTitle">الوظائف المتاحة حالياً</h2>
+                        <div id="careersList" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Job Application Form -->
+                    <div id="careerFormBox" class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-[3px] border border-gray-200 shadow-sm sticky top-24">
+                        <h3 class="text-xl font-black text-obsidian mb-1" data-i18n="applyFormTitle">نموذج التقديم للوظيفة</h3>
+                        <p class="text-xs text-slatebrand mb-5" data-i18n="applyFormSub">املأ بياناتك وسيتواصل معك فريق الموارد البشرية قريباً.</p>
+                        <form id="careerApplicationForm" onsubmit="handleCareerSubmit(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="formName">الاسم بالكامل *</label>
+                                <input type="text" id="appName" required class="w-full bg-surface border border-gray-300 px-3 py-2.5 text-sm rounded-[2px] focus:bg-white focus:border-terracotta focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1" data-i18n="formPhone">رقم الموبايل *</label>
+                                    <input type="tel" id="appPhone" required class="w-full bg-surface border border-gray-300 px-3 py-2.5 text-sm rounded-[2px] font-en focus:bg-white focus:border-terracotta focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1" data-i18n="emailLabel">البريد الإلكتروني *</label>
+                                    <input type="email" id="appEmail" required class="w-full bg-surface border border-gray-300 px-3 py-2.5 text-sm rounded-[2px] font-en focus:bg-white focus:border-terracotta focus:outline-none">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1" data-i18n="appPosLabel">الوظيفة المطلوبة *</label>
+                                    <select id="appPosition" required class="w-full bg-surface border border-gray-300 px-3 py-2.5 text-sm font-semibold rounded-[2px]">
+                                        <option value="Senior Property Consultant">مستشار عقاري أول / Senior Property Consultant</option>
+                                        <option value="Real Estate Sales Advisor">استشاري مبيعات عقارية / Real Estate Sales Advisor</option>
+                                        <option value="Digital Marketing Specialist">أخصائي تسويق رقمي / Digital Marketing Specialist</option>
+                                        <option value="Real Estate Operations Coordinator">منسق عمليات عقارية / Operations Coordinator</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1" data-i18n="appExpLabel">سنوات الخبرة</label>
+                                    <input type="number" id="appExp" min="0" value="2" class="w-full bg-surface border border-gray-300 px-3 py-2.5 text-sm rounded-[2px] font-en">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="appCvLabel">رابط السيرة الذاتية (CV / LinkedIn)</label>
+                                <input type="url" id="appCvLink" placeholder="https://..." class="w-full bg-surface border border-gray-300 px-3 py-2.5 text-sm rounded-[2px] font-en focus:bg-white focus:border-terracotta focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1" data-i18n="appNotesLabel">ملاحظات إضافية</label>
+                                <textarea id="appNotes" rows="2" class="w-full bg-surface border border-gray-300 px-3 py-2 text-sm rounded-[2px] focus:bg-white focus:border-terracotta focus:outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm py-3 rounded-[2px] transition-colors" data-i18n="submitApplicationBtn">
+                                إرسال طلب التوظيف
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 7: CONTACT US ==================== -->
+        <section id="page-contact" class="page-view">
+            <div class="page-banner text-white py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-xs text-gray-300 mb-2 flex items-center gap-2">
+                        <button onclick="navigateTo('home')" class="hover:text-terracotta" data-i18n="navHome">الرئيسية</button>
+                        <span>/</span>
+                        <span class="text-terracotta font-bold" data-i18n="navContact">تواصل معنا</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-black" data-i18n="contactTitle">فريق نوفا إيدج في خدمتك</h1>
+                    <p class="text-sm text-gray-300 mt-2 max-w-2xl" data-i18n="contactSubtitle">تواصل معنا الآن للحصول على استشارة عقارية مجانية ومعرفة أحدث العروض وأنظمة السداد.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Contact Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white p-5 rounded-[3px] border border-gray-200 flex items-start gap-4">
+                            <div class="w-11 h-11 bg-terracotta-light text-terracotta flex items-center justify-center rounded-[2px] shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-obsidian text-sm" data-i18n="addressLabel">العنوان</h4>
+                                <p class="text-sm text-slatebrand mt-1" data-i18n="addressValue">42 شارع البحر الرئيسى - شيراتون - النزهة - القاهرة - مصر</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-[3px] border border-gray-200 flex items-start gap-4">
+                            <div class="w-11 h-11 bg-terracotta-light text-terracotta flex items-center justify-center rounded-[2px] shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-obsidian text-sm" data-i18n="phoneLabel">الموبايل وواتساب</h4>
+                                <div class="flex flex-wrap items-center gap-2 text-sm font-en font-semibold">
+                                    <a href="tel:+201154926008" class="text-obsidian hover:text-terracotta">01154926008</a>
+                                    <a href="https://wa.me/201154926008" target="_blank" rel="noopener noreferrer" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-[2px] hover:bg-emerald-600 hover:text-white">WhatsApp</a>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 text-sm font-en font-semibold">
+                                    <a href="tel:+201012184214" class="text-obsidian hover:text-terracotta">01012184214</a>
+                                    <a href="https://wa.me/201012184214" target="_blank" rel="noopener noreferrer" class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-[2px] hover:bg-emerald-600 hover:text-white">WhatsApp</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-[3px] border border-gray-200 flex items-start gap-4">
+                            <div class="w-11 h-11 bg-terracotta-light text-terracotta flex items-center justify-center rounded-[2px] shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-obsidian text-sm" data-i18n="emailLabel">البريد الإلكتروني</h4>
+                                <a href="mailto:info@novavisionadvisory.com" class="text-sm text-slatebrand hover:text-terracotta font-en">info@novavisionadvisory.com</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-[3px] border border-gray-200 flex items-start gap-4">
+                            <div class="w-11 h-11 bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center rounded-[2px] shrink-0">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-obsidian text-sm" data-i18n="facebookLabel">صفحة فيسبوك الرسمية</h4>
+                                <a href="https://www.facebook.com/NovaEdgeEgypt/" target="_blank" rel="noopener noreferrer" class="text-sm text-slatebrand hover:text-[#1877F2] font-semibold font-en">fb.com/NovaEdgeEgypt</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inquiry Form -->
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-[3px] border border-gray-200 shadow-sm">
+                        <h3 class="text-xl font-black text-obsidian mb-5" data-i18n="formTitle">اطلب استشارة عقارية الآن</h3>
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-obsidian mb-1.5" data-i18n="formName">الاسم بالكامل *</label>
+                                    <input type="text" id="leadName" required class="w-full bg-surface border border-gray-300 px-3.5 py-2.5 text-sm rounded-[2px] focus:bg-white focus:border-terracotta focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-obsidian mb-1.5" data-i18n="formPhone">رقم الموبايل / واتساب *</label>
+                                    <input type="tel" id="leadPhone" required class="w-full bg-surface border border-gray-300 px-3.5 py-2.5 text-sm rounded-[2px] font-en focus:bg-white focus:border-terracotta focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-obsidian mb-1.5" data-i18n="formInterest">الاستفسار أو المنطقة المطلوبة</label>
+                                <textarea id="leadMessage" rows="4" class="w-full bg-surface border border-gray-300 px-3.5 py-2.5 text-sm rounded-[2px] focus:bg-white focus:border-terracotta focus:outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="bg-obsidian hover:bg-terracotta text-white font-bold text-sm px-6 py-3 rounded-[2px] transition-colors" data-i18n="formSubmit">
+                                إرسال الطلب عبر واتساب
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-obsidian text-gray-300 py-10 border-t-4 border-terracotta mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5" dir="ltr">
+                <svg class="w-11 h-9 shrink-0" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" dir="ltr" aria-label="NOVA EDGE Logo">
+                    <!-- Left white piece -->
+                    <polygon points="10,12 10,92 35,72 35,44 65,78 78,78" fill="#FFFFFF"/>
+                    <!-- Middle copper-orange diagonal ribbon -->
+                    <polygon points="28,18 52,18 110,88 86,88" fill="#B84A00"/>
+                    <!-- Right white piece -->
+                    <polygon points="84,26 110,8 110,80 84,50" fill="#FFFFFF"/>
+                </svg>
+                <div class="flex flex-col leading-none text-left">
+                    <div class="font-en font-extrabold text-base sm:text-lg tracking-wider text-white flex items-center gap-1.5">
+                        <span class="inline-flex items-baseline">
+                            <span>NOV</span>
+                            <span class="relative inline-flex items-center justify-center mx-[0.5px]" aria-label="A">
+                                <svg class="w-[0.78em] h-[0.78em] inline-block translate-y-[0.04em]" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 1L23 21H18.4L12 9.2L5.6 21H1L12 1Z" fill="#FFFFFF"/>
+                                    <polygon points="12,12.5 16.2,21 7.8,21" fill="#B84A00"/>
+                                </svg>
+                            </span>
+                        </span>
+                        <span>EDGE</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span class="h-[1.5px] w-3 bg-terracotta inline-block"></span>
+                        <span class="font-en text-[8px] tracking-[0.24em] text-gray-400 font-bold uppercase">REAL ESTATE</span>
+                        <span class="h-[1.5px] w-3 bg-terracotta inline-block"></span>
+                    </div>
+                    <div class="text-[11px] text-gray-400 mt-1.5" data-i18n="footerRights">© 2026 NOVA EDGE Real Estate. جميع الحقوق محفوظة.</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-semibold">
+                <button onclick="navigateTo('home')" class="hover:text-terracotta" data-i18n="navHome">الرئيسية</button>
+                <button onclick="navigateTo('projects')" class="hover:text-terracotta" data-i18n="navProjects">المشاريع</button>
+                <button onclick="navigateTo('units')" class="hover:text-terracotta" data-i18n="navUnits">الوحدات المتاحة</button>
+                <button onclick="navigateTo('careers')" class="hover:text-terracotta" data-i18n="navCareers">الوظائف</button>
+                <button onclick="navigateTo('contact')" class="hover:text-terracotta" data-i18n="navContact">تواصل معنا</button>
+                <a href="https://www.facebook.com/NovaEdgeEgypt/" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-[#1877F2] text-white px-3 py-1 rounded-[2px] font-en text-xs font-bold">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP ==================== -->
+    <a href="https://wa.me/201154926008" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+       class="fixed bottom-5 end-5 z-40 bg-emerald-600 hover:bg-emerald-700 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.486 2 2 6.486 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.095-1.336a9.97 9.97 0 0 0 4.936 1.304h.004c5.544 0 10.03-4.486 10.03-10.031C22.065 6.486 17.575 2 12.031 2zm5.826 14.287c-.246.693-1.434 1.326-1.99 1.41-.51.077-1.17.109-1.886-.119-.435-.138-.993-.323-1.71-.632-3.01-1.298-4.974-4.335-5.124-4.535-.15-.2-1.224-1.628-1.224-3.105 0-1.477.774-2.203 1.049-2.503.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.249.6.849 2.073.924 2.223.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.749.825 2.049.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>
+    </a>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 start-5 z-50 space-y-2"></div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        const WHATSAPP_PRIMARY = '201154926008';
+        const FALLBACK_IMG = 'https://placehold.co/800x500/1A1D1F/FFFFFF?text=NOVA+EDGE+REAL+ESTATE';
+
+        // Seed Data
+        const defaultProjects = [
+            {
+                id: 'p1',
+                titleAr: 'كمبوند نوفا ريزيدنس - التجمع الخامس',
+                titleEn: 'Nova Residence - New Cairo',
+                location: 'New Cairo',
+                price: '5,800,000 EGP',
+                deliveryAr: 'استلام فوري و 2027',
+                deliveryEn: 'Ready & 2027 Delivery',
+                paymentAr: '10% مقدم وتقسيط حتى 8 سنوات',
+                paymentEn: '10% Down Payment up to 8 Years',
+                descAr: 'مشروع سكني متكامل الخدمات في قلب التجمع الخامس بمساحات خضراء واسعة، نادي اجتماعي، وأمن وحراسة 24/7.',
+                descEn: 'Integrated residential compound in the heart of New Cairo featuring lush landscapes, clubhouse, and 24/7 security.',
+                amenitiesAr: ['مساحات خضراء وبحيرات', 'أمن وحراسة 24/7', 'نادي اجتماعي وجيم', 'جراجات تحت الأرض'],
+                amenitiesEn: ['Green Landscapes & Lagoons', '24/7 Security', 'Clubhouse & Gym', 'Underground Parking'],
+                image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                id: 'p2',
+                titleAr: 'إيدج بيزنس هب - الشيخ زايد',
+                titleEn: 'Edge Business Hub - Sheikh Zayed',
+                location: 'Sheikh Zayed',
+                price: '4,200,000 EGP',
+                deliveryAr: 'استلام فوري',
+                deliveryEn: 'Ready to Move',
+                paymentAr: '15% مقدم وتقسيط 6 سنوات',
+                paymentEn: '15% Down Payment - 6 Years',
+                descAr: 'مجمع تجاري وإداري فاخر على محور 26 يوليو مباشرة، مثالي للشركات والعيادات والاستثمار بعائد إيجاري مرتفع.',
+                descEn: 'Premium commercial and administrative hub directly on 26th of July Corridor, ideal for offices, clinics, and high-yield ROI.',
+                amenitiesAr: ['موقع مباشر على المحور', 'تكييف مركزي', 'قاعات اجتماعات ذكية', 'أمن وكاميرات مراقبة'],
+                amenitiesEn: ['Direct Corridor Access', 'Central AC', 'Smart Meeting Rooms', 'CCTV & Security'],
+                image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                id: 'p3',
+                titleAr: 'نوفا باي - الساحل الشمالي',
+                titleEn: 'Nova Bay - North Coast',
+                location: 'North Coast',
+                price: '7,400,000 EGP',
+                deliveryAr: 'تسليم 2028',
+                deliveryEn: '2028 Delivery',
+                paymentAr: '10% مقدم وتقسيط 9 سنوات',
+                paymentEn: '10% Down Payment - 9 Years',
+                descAr: 'شاليهات وفيلات صف أول على البحر في سيدي عبدالرحمن بتشطيب كامل وتكييفات وخدمات فندقية متكاملة.',
+                descEn: 'Front-row chalets and villas in Sidi Abdel Rahman with full finishing, ACs, and 5-star hotel services.',
+                amenitiesAr: ['شاطئ خاص', 'حمامات سباحة متنوعة', 'فندق 5 نجوم', 'منطقة مطاعم وكافيهات'],
+                amenitiesEn: ['Private Beach', 'Multiple Pools', '5-Star Hotel', 'Dining & Cafes Strip'],
+                image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80'
+            }
+        ];
+
+        const defaultUnits = [
+            {
+                id: 'u1',
+                projectId: 'p1',
+                code: 'NE-101',
+                titleAr: 'شقة فاخرة 185م فيو لاندسكيب',
+                titleEn: 'Luxury 185m² Landscape View Apartment',
+                location: 'New Cairo',
+                offerType: 'For Sale',
+                status: 'Ready to Move',
+                type: 'Apartment',
+                area: 185,
+                beds: 3,
+                baths: 3,
+                finishingAr: 'نصف تشطيب',
+                finishingEn: 'Semi-Finished',
+                price: '6,450,000 EGP',
+                paymentAr: '10% مقدم وتقسيط 8 سنوات',
+                paymentEn: '10% Down Payment - 8 Years',
+                image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'u2',
+                projectId: 'p2',
+                code: 'NE-204',
+                titleAr: 'مكتب إداري 110م متشطب بالتكييفات للإيجار',
+                titleEn: '110m² Fully Finished Office for Rent',
+                location: 'Sheikh Zayed',
+                offerType: 'For Rent',
+                status: 'Ready to Move',
+                type: 'Office',
+                area: 110,
+                beds: 3,
+                baths: 2,
+                finishingAr: 'تشطيب سوبر لوكس + تكييفات',
+                finishingEn: 'Super Lux + ACs',
+                price: '48,000 EGP / شهر',
+                paymentAr: 'تأمين شهرين + عقد سنوي',
+                paymentEn: '2 Months Deposit - Annual Contract',
+                image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'u3',
+                projectId: 'p1',
+                code: 'NE-309',
+                titleAr: 'تاون هاوس كورنر 240م بحديقة خاصة (إعادة بيع)',
+                titleEn: '240m² Corner Townhouse with Garden (Resale)',
+                location: 'New Cairo',
+                offerType: 'Resale',
+                status: 'Under Construction',
+                type: 'Townhouse',
+                area: 240,
+                beds: 4,
+                baths: 4,
+                finishingAr: 'نصف تشطيب',
+                finishingEn: 'Semi-Finished',
+                price: '12,200,000 EGP',
+                paymentAr: 'مقدم 4.5 مليون والباقي أقساط مع المطور',
+                paymentEn: '4.5M Down + Remaining Installments',
+                image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'u4',
+                projectId: 'p3',
+                code: 'NE-412',
+                titleAr: 'فيلا مستقلة 320م صف أول بحر',
+                titleEn: '320m² Standalone Seafront Villa',
+                location: 'North Coast',
+                offerType: 'For Sale',
+                status: 'Under Construction',
+                type: 'Villa',
+                area: 320,
+                beds: 5,
+                baths: 5,
+                finishingAr: 'تشطيب كامل بالتكييفات',
+                finishingEn: 'Fully Finished with ACs',
+                price: '19,500,000 EGP',
+                paymentAr: '10% مقدم وتقسيط 9 سنوات',
+                paymentEn: '10% Down Payment - 9 Years',
+                image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'u5',
+                projectId: '',
+                code: 'NE-515',
+                titleAr: 'شقة 160م متشطبة بالكامل في شيراتون',
+                titleEn: '160m² Fully Finished Apartment in Sheraton',
+                location: 'Sheraton',
+                offerType: 'For Rent',
+                status: 'Reserved',
+                type: 'Apartment',
+                area: 160,
+                beds: 3,
+                baths: 2,
+                finishingAr: 'تشطيب فندقي',
+                finishingEn: 'Hotel Finishing',
+                price: '28,000 EGP / شهر',
+                paymentAr: 'إيجار شهري - متاحة للسكن أو المكاتب',
+                paymentEn: 'Monthly Rent - Residential or Office',
+                image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        const openJobs = [
+            {
+                id: 'j1',
+                val: 'Senior Property Consultant',
+                titleAr: 'مستشار عقاري أول (Senior Property Consultant)',
+                titleEn: 'Senior Property Consultant',
+                locAr: 'شيراتون، القاهرة • دوام كامل',
+                locEn: 'Sheraton, Cairo • Full-time',
+                reqAr: 'خبرة لا تقل عن سنتين في السوق العقاري المصري، مهارات تفاوض وإغلاق صفقات عالية.',
+                reqEn: 'Minimum 2+ years in Egyptian real estate brokerage with strong closing and negotiation skills.'
+            },
+            {
+                id: 'j2',
+                val: 'Real Estate Sales Advisor',
+                titleAr: 'استشاري مبيعات عقارية (Real Estate Sales Advisor)',
+                titleEn: 'Real Estate Sales Advisor',
+                locAr: 'شيراتون، القاهرة • دوام كامل',
+                locEn: 'Sheraton, Cairo • Full-time',
+                reqAr: 'خبرة من 0 إلى سنتين، مهارات تواصل ممتازة وشغف بمجال المبيعات والعقارات.',
+                reqEn: '0–2 years experience, excellent communication skills, and strong passion for real estate sales.'
+            },
+            {
+                id: 'j3',
+                val: 'Digital Marketing Specialist',
+                titleAr: 'أخصائي تسويق رقمي (Digital Marketing Specialist)',
+                titleEn: 'Digital Marketing Specialist',
+                locAr: 'شيراتون، القاهرة • دوام كامل',
+                locEn: 'Sheraton, Cairo • Full-time',
+                reqAr: 'خبرة في إدارة حملات Meta & Google Ads وتوليد عملاء محتملين (Lead Generation) للعقارات.',
+                reqEn: 'Proven experience in Meta & Google Ads campaigns and real estate lead generation.'
+            },
+            {
+                id: 'j4',
+                val: 'Real Estate Operations Coordinator',
+                titleAr: 'منسق عمليات عقارية (Operations Coordinator)',
+                titleEn: 'Real Estate Operations Coordinator',
+                locAr: 'شيراتون، القاهرة • دوام كامل',
+                locEn: 'Sheraton, Cairo • Full-time',
+                reqAr: 'تنظيم قواعد بيانات المشاريع والوحدات والتنسيق مع المطورين العقاريين وفريق المبيعات.',
+                reqEn: 'Managing projects & units inventory databases and coordinating between developers and sales.'
+            }
+        ];
+
+        // State
+        let currentLang = 'ar';
+        let currentPage = 'home';
+        let selectedProjectId = null;
+        let selectedUnitId = null;
+        let projects = [];
+        let units = [];
+
+        function loadData() {
+            try {
+                const sp = localStorage.getItem('nova_edge_mp_projects');
+                const su = localStorage.getItem('nova_edge_mp_units');
+                projects = sp ? JSON.parse(sp) : [...defaultProjects];
+                units = su ? JSON.parse(su) : [...defaultUnits];
+            } catch (e) {
+                projects = [...defaultProjects];
+                units = [...defaultUnits];
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('nova_edge_mp_projects', JSON.stringify(projects));
+                localStorage.setItem('nova_edge_mp_units', JSON.stringify(units));
+            } catch (e) {}
+        }
+
+        // ==================== ROUTER ====================
+        function navigateTo(page, paramId = null) {
+            currentPage = page;
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+
+            // Update Active Nav
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const navKey = btn.getAttribute('data-nav');
+                const isMatch = navKey === page ||
+                    (navKey === 'projects' && page === 'project-detail') ||
+                    (navKey === 'units' && page === 'unit-detail');
+                btn.classList.toggle('active-nav', isMatch);
+            });
+
+            if (page === 'home') renderHome();
+            if (page === 'projects') renderProjectsPage();
+            if (page === 'project-detail') {
+                selectedProjectId = paramId || selectedProjectId;
+                renderProjectDetail(selectedProjectId);
+            }
+            if (page === 'units') renderUnitsPage();
+            if (page === 'unit-detail') {
+                selectedUnitId = paramId || selectedUnitId;
+                renderUnitDetail(selectedUnitId);
+            }
+            if (page === 'careers') renderCareers();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // ==================== TRANSLATIONS ====================
+        const translations = {
+            ar: {
+                navHome: 'الرئيسية', navProjects: 'المشاريع', navUnits: 'الوحدات المتاحة', navCareers: 'الوظائف', navContact: 'تواصل معنا',
+                heroBadge: 'استثمار عقاري برؤية معمارية حادة',
+                heroTitle: 'امتلك أو استأجر وحدتك في أرقى المشاريع العقارية بمصر',
+                heroSubtitle: 'نوفا إيدج تقدم لك نخبة من الوحدات السكنية والتجارية والإدارية (شراء، إيجار، وإعادة بيع) بأفضل أنظمة السداد في القاهرة الجديدة، الشيخ زايد، 6 أكتوبر، العاصمة الإدارية، والساحل الشمالي.',
+                offerLabel: 'نوع العرض', offerAll: 'الكل (بيع / إيجار)', offerSale: 'للبيع (شراء)', offerRent: 'للإيجار', offerResale: 'إعادة بيع (Resale)',
+                searchLocationLabel: 'المنطقة / الموقع', searchTypeLabel: 'نوع الوحدة', searchBtn: 'بحث',
+                locAll: 'جميع المناطق', locNewCairo: 'التجمع الخامس', locZayed: 'الشيخ زايد', locOctober: '6 أكتوبر', locNewCapital: 'العاصمة الإدارية', locNorthCoast: 'الساحل الشمالي', locSheraton: 'شيراتون / مصر الجديدة', locOther: 'منطقة أخرى...',
+                typeAll: 'كل الأنواع', typeApartment: 'شقة', typeVilla: 'فيلا', typeTownhouse: 'تاون هاوس', typeDuplex: 'دوبلكس', typeOffice: 'مكتب إداري', typeCommercial: 'محل تجاري',
+                statusAll: 'كل حالات التسليم', statusReady: 'متاح - استلام فوري', statusConstruction: 'متاح - تحت الإنشاء', statusReserved: 'محجوز', statusSold: 'تم البيع',
+                projectsTag: 'محفظة المشاريع', projectsTitle: 'أبرز المشاريع العقارية', viewAllProjects: 'عرض جميع المشاريع', projectsPageSub: 'تصفح أحدث المشاريع السكنية والتجارية والساحلية المختارة بعناية من نوفا إيدج.',
+                unitsTag: 'بيع • إيجار • إعادة بيع', featuredUnitsTitle: 'أحدث الوحدات المميزة', unitsTitle: 'الوحدات المتاحة', viewAllUnits: 'عرض جميع الوحدات', unitsPageSub: 'ابحث وفلتر حسب نوع العرض (شراء، إيجار، إعادة بيع)، حالة التسليم، نوع الوحدة، والمنطقة.',
+                statProjects: 'مشروع عقاري متميز', statClients: 'عميل ومستثمر سعيد', statDown: 'مقدمات تبدأ من', statYears: 'سنوات تقسيط مرنة',
+                ctaTitle: 'هل تبحث عن استشارة عقارية أو فرصة عمل في نوفا إيدج؟', ctaSub: 'فريقنا جاهز لمساعدتك في اختيار الوحدة الأنسب أو انضم لفريقنا المتميز اليوم.', joinTeamBtn: 'انضم لفريقنا',
+                resetFilters: 'إعادة تعيين الفلاتر', noUnitsFound: 'لا توجد وحدات مطابقة لبحثك حالياً', noUnitsHint: 'جرب تغيير الفلاتر لعرض جميع الوحدات المتاحة.',
+                careersTitle: 'انضم لفريق نوفا إيدج', careersSub: 'نبني مسيرة مهنية ناجحة في السوق العقاري المصري. اكتشف الوظائف المتاحة وقدم الآن.',
+                cult1Title: 'عمولات وحوافز تنافسية', cult1Desc: 'هيكل رواتب وعمولات مجزي جداً يقدّر الأداء العالي ويحفز على تحقيق الأهداف.',
+                cult2Title: 'تدريب وتطوير مستمر', cult2Desc: 'برامج تدريبية احترافية في المبيعات العقارية والتفاوض والتسويق الرقمي.',
+                cult3Title: 'بيئة عمل احترافية', cult3Desc: 'مقر حديث في شيراتون النزهة وفريق متعاون يدعم النمو الوظيفي السريع.',
+                openPositionsTitle: 'الوظائف المتاحة حالياً', applyFormTitle: 'نموذج التقديم للوظيفة', applyFormSub: 'املأ بياناتك وسيتواصل معك فريق الموارد البشرية قريباً.',
+                appPosLabel: 'الوظيفة المطلوبة *', appExpLabel: 'سنوات الخبرة', appCvLabel: 'رابط السيرة الذاتية (CV / LinkedIn)', appNotesLabel: 'ملاحظات إضافية', submitApplicationBtn: 'إرسال طلب التوظيف',
+                contactTitle: 'فريق نوفا إيدج في خدمتك', contactSubtitle: 'تواصل معنا الآن للحصول على استشارة عقارية مجانية ومعرفة أحدث العروض وأنظمة السداد.',
+                addressLabel: 'العنوان', addressValue: '42 شارع البحر الرئيسى - شيراتون - النزهة - القاهرة - مصر',
+                phoneLabel: 'الموبايل وواتساب', emailLabel: 'البريد الإلكتروني', facebookLabel: 'صفحة فيسبوك الرسمية',
+                formTitle: 'اطلب استشارة عقارية الآن', formName: 'الاسم بالكامل *', formPhone: 'رقم الموبايل / واتساب *', formInterest: 'الاستفسار أو المنطقة المطلوبة', formSubmit: 'إرسال الطلب عبر واتساب',
+                footerRights: '© 2026 NOVA EDGE Real Estate. جميع الحقوق محفوظة.'
+            },
+            en: {
+                navHome: 'Home', navProjects: 'Projects', navUnits: 'Units', navCareers: 'Careers', navContact: 'Contact Us',
+                heroBadge: 'SHARP ARCHITECTURAL REAL ESTATE INVESTMENT',
+                heroTitle: 'Buy or Rent Your Property in Egypt’s Finest Developments',
+                heroSubtitle: 'Nova Edge offers premier residential, commercial, and administrative properties (For Sale, For Rent & Resale) across New Cairo, Sheikh Zayed, 6th of October, New Capital, and North Coast.',
+                offerLabel: 'Deal Type', offerAll: 'All Deals', offerSale: 'For Sale', offerRent: 'For Rent', offerResale: 'Resale',
+                searchLocationLabel: 'Area / Location', searchTypeLabel: 'Property Type', searchBtn: 'Search',
+                locAll: 'All Areas', locNewCairo: 'New Cairo', locZayed: 'Sheikh Zayed', locOctober: '6th of October', locNewCapital: 'New Capital', locNorthCoast: 'North Coast', locSheraton: 'Sheraton / Heliopolis', locOther: 'Other Area...',
+                typeAll: 'All Types', typeApartment: 'Apartment', typeVilla: 'Villa', typeTownhouse: 'Townhouse', typeDuplex: 'Duplex', typeOffice: 'Admin Office', typeCommercial: 'Commercial Shop',
+                statusAll: 'All Delivery Statuses', statusReady: 'Ready to Move', statusConstruction: 'Under Construction', statusReserved: 'Reserved', statusSold: 'Sold',
+                projectsTag: 'OUR PORTFOLIO', projectsTitle: 'Featured Real Estate Projects', viewAllProjects: 'View All Projects', projectsPageSub: 'Explore our curated portfolio of residential, commercial, and coastal developments.',
+                unitsTag: 'FOR SALE • FOR RENT • RESALE', featuredUnitsTitle: 'Latest Featured Units', unitsTitle: 'Available Units', viewAllUnits: 'View All Units', unitsPageSub: 'Filter by deal type (Sale, Rent, Resale), delivery status, property type, and location.',
+                statProjects: 'Featured Projects', statClients: 'Happy Investors', statDown: 'Down Payments From', statYears: 'Installment Years',
+                ctaTitle: 'Looking for Real Estate Advisory or a Career at Nova Edge?', ctaSub: 'Our team is ready to help you find the right property or join our growing team today.', joinTeamBtn: 'Join Our Team',
+                resetFilters: 'Reset Filters', noUnitsFound: 'No matching units found', noUnitsHint: 'Try adjusting your filters to view all available properties.',
+                careersTitle: 'Join Nova Edge Team', careersSub: 'Build a rewarding career in Egypt’s real estate market. Explore open roles and apply today.',
+                cult1Title: 'Competitive Commissions', cult1Desc: 'Rewarding salary and commission structure designed for high achievers.',
+                cult2Title: 'Continuous Training', cult2Desc: 'Professional coaching in real estate brokerage, negotiation, and digital marketing.',
+                cult3Title: 'Modern Work Culture', cult3Desc: 'Prime office in Sheraton, Cairo with a supportive, growth-driven team.',
+                openPositionsTitle: 'Open Positions', applyFormTitle: 'Job Application Form', applyFormSub: 'Fill in your details and our HR team will reach out shortly.',
+                appPosLabel: 'Position *', appExpLabel: 'Years of Experience', appCvLabel: 'CV / LinkedIn Link', appNotesLabel: 'Additional Notes', submitApplicationBtn: 'Submit Application',
+                contactTitle: 'Nova Edge Team is Here for You', contactSubtitle: 'Contact us today for a free consultation and the latest offers and payment plans.',
+                addressLabel: 'Address', addressValue: '42 El Bahr El Raeisy St., Sheraton, El Nozha, Cairo, Egypt',
+                phoneLabel: 'Phone & WhatsApp', emailLabel: 'Email Address', facebookLabel: 'Official Facebook Page',
+                formTitle: 'Request a Real Estate Consultation', formName: 'Full Name *', formPhone: 'Mobile / WhatsApp *', formInterest: 'Inquiry or Preferred Area', formSubmit: 'Send via WhatsApp',
+                footerRights: '© 2026 NOVA EDGE Real Estate. All rights reserved.'
+            }
+        };
+
+        const locationLabels = {
+            'New Cairo': { ar: 'التجمع الخامس', en: 'New Cairo' },
+            'Sheikh Zayed': { ar: 'الشيخ زايد', en: 'Sheikh Zayed' },
+            '6th of October': { ar: '6 أكتوبر', en: '6th of October' },
+            'New Capital': { ar: 'العاصمة الإدارية', en: 'New Capital' },
+            'North Coast': { ar: 'الساحل الشمالي', en: 'North Coast' },
+            'Sheraton': { ar: 'شيراتون / مصر الجديدة', en: 'Sheraton / Heliopolis' }
+        };
+
+        function getLocationLabel(loc) {
+            return locationLabels[loc] ? locationLabels[loc][currentLang] : loc;
+        }
+
+        function getOfferBadge(offer) {
+            const map = {
+                'For Sale': { ar: 'للبيع', en: 'For Sale', cls: 'bg-terracotta text-white' },
+                'For Rent': { ar: 'للإيجار', en: 'For Rent', cls: 'bg-blue-700 text-white' },
+                'Resale': { ar: 'إعادة بيع', en: 'Resale', cls: 'bg-obsidian text-white' }
+            };
+            const item = map[offer] || map['For Sale'];
+            return `<span class="text-[11px] font-bold px-2.5 py-1 rounded-[2px] ${item.cls}">${item[currentLang]}</span>`;
+        }
+
+        function getStatusBadge(status) {
+            const map = {
+                'Ready to Move': { ar: 'استلام فوري', en: 'Ready to Move', cls: 'bg-emerald-600 text-white' },
+                'Under Construction': { ar: 'تحت الإنشاء', en: 'Under Construction', cls: 'bg-amber-600 text-white' },
+                'Reserved': { ar: 'محجوز', en: 'Reserved', cls: 'bg-purple-700 text-white' },
+                'Sold': { ar: 'تم البيع', en: 'Sold', cls: 'bg-gray-700 text-white' }
+            };
+            const item = map[status] || map['Ready to Move'];
+            return `<span class="text-[11px] font-bold px-2.5 py-1 rounded-[2px] ${item.cls}">${item[currentLang]}</span>`;
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k]) el.textContent = dict[k];
+            });
+
+            document.getElementById('filterCustomLocation').placeholder = currentLang === 'ar' ? 'اكتب أي منطقة أخرى...' : 'Type any other area...';
+            document.getElementById('heroCustomLocation').placeholder = currentLang === 'ar' ? 'اكتب اسم المنطقة...' : 'Type area name...';
+            document.getElementById('projFilterCustom').placeholder = currentLang === 'ar' ? 'أو اكتب أي منطقة أخرى...' : 'Or type any other area...';
+
+            navigateTo(currentPage);
+        }
+
+        // ==================== CARD TEMPLATES ====================
+        function projectCardHTML(p) {
+            const title = currentLang === 'ar' ? p.titleAr : (p.titleEn || p.titleAr);
+            const delivery = currentLang === 'ar' ? (p.deliveryAr || '') : (p.deliveryEn || p.deliveryAr || '');
+            const loc = getLocationLabel(p.location);
+            const btnTxt = currentLang === 'ar' ? 'عرض تفاصيل المشروع' : 'View Project Details';
+            const fromTxt = currentLang === 'ar' ? 'تبدأ من' : 'Starting From';
+            return `
+                <article onclick="navigateTo('project-detail', '${p.id}')" class="sharp-card cursor-pointer bg-white border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="relative h-56 bg-obsidian overflow-hidden">
+                        <img src="${p.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full h-full object-cover">
+                        <span class="absolute top-3 start-3 bg-obsidian/85 text-white text-xs font-bold px-3 py-1 rounded-[2px]">${loc}</span>
+                        ${delivery ? `<span class="absolute bottom-3 start-3 bg-terracotta text-white text-[11px] font-bold px-2.5 py-1 rounded-[2px]">${delivery}</span>` : ''}
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <h3 class="text-lg font-extrabold text-obsidian leading-snug">${title}</h3>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="block text-[11px] text-slatebrand">${fromTxt}</span>
+                                <span class="font-en font-extrabold text-obsidian text-base">${p.price}</span>
+                            </div>
+                            <span class="bg-obsidian hover:bg-terracotta text-white text-xs font-bold px-3.5 py-2 rounded-[2px] transition-colors">${btnTxt}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function unitCardHTML(u) {
+            const title = currentLang === 'ar' ? u.titleAr : (u.titleEn || u.titleAr);
+            const loc = getLocationLabel(u.location);
+            const btnTxt = currentLang === 'ar' ? 'التفاصيل' : 'Details';
+            return `
+                <article onclick="navigateTo('unit-detail', '${u.id}')" class="sharp-card cursor-pointer bg-white border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="relative h-52 bg-obsidian overflow-hidden">
+                        <img src="${u.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full h-full object-cover">
+                        <div class="absolute top-3 start-3 flex flex-wrap items-center gap-1.5">
+                            ${getOfferBadge(u.offerType)}
+                            ${getStatusBadge(u.status)}
+                        </div>
+                        <span class="absolute bottom-3 end-3 bg-obsidian/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-[2px] font-en">${u.code}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-bold text-terracotta mb-1">${loc}</div>
+                            <h3 class="text-base font-extrabold text-obsidian leading-snug">${title}</h3>
+                            <div class="flex items-center gap-4 text-xs font-semibold text-slatebrand mt-3 pt-3 border-t border-gray-100 font-en">
+                                <span>${u.area} m²</span>
+                                <span>• ${u.beds} ${currentLang === 'ar' ? 'غرف' : 'Beds'}</span>
+                                <span>• ${u.baths} ${currentLang === 'ar' ? 'حمام' : 'Baths'}</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                            <div class="font-en font-black text-obsidian text-base">${u.price}</div>
+                            <span class="bg-obsidian hover:bg-terracotta text-white text-xs font-bold px-4 py-2 rounded-[2px] transition-colors">${btnTxt}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==================== PAGE RENDERERS ====================
+        function renderHome() {
+            document.getElementById('homeProjectsGrid').innerHTML = projects.slice(0, 3).map(projectCardHTML).join('');
+            document.getElementById('homeUnitsGrid').innerHTML = units.slice(0, 3).map(unitCardHTML).join('');
+        }
+
+        function renderProjectsPage() {
+            const loc = document.getElementById('projFilterLocation').value;
+            const custom = document.getElementById('projFilterCustom').value.trim().toLowerCase();
+            const filtered = projects.filter(p => {
+                if (custom) {
+                    const locAr = (locationLabels[p.location]?.ar || p.location).toLowerCase();
+                    const locEn = (locationLabels[p.location]?.en || p.location).toLowerCase();
+                    const titleAll = `${p.titleAr} ${p.titleEn || ''}`.toLowerCase();
+                    return locAr.includes(custom) || locEn.includes(custom) || titleAll.includes(custom);
+                }
+                return loc === 'all' || p.location === loc;
+            });
+            document.getElementById('projectsPageGrid').innerHTML = filtered.length
+                ? filtered.map(projectCardHTML).join('')
+                : `<div class="col-span-full text-center py-12 bg-white border border-gray-200 rounded-[3px] font-bold text-slatebrand">${currentLang === 'ar' ? 'لا توجد مشاريع مطابقة' : 'No matching projects found'}</div>`;
+        }
+
+        function resetProjectsFilter() {
+            document.getElementById('projFilterLocation').value = 'all';
+            document.getElementById('projFilterCustom').value = '';
+            renderProjectsPage();
+        }
+
+        function renderProjectDetail(id) {
+            const p = projects.find(item => item.id === id) || projects[0];
+            if (!p) return;
+            const title = currentLang === 'ar' ? p.titleAr : (p.titleEn || p.titleAr);
+            const desc = currentLang === 'ar' ? p.descAr : (p.descEn || p.descAr);
+            const delivery = currentLang === 'ar' ? (p.deliveryAr || '') : (p.deliveryEn || p.deliveryAr || '');
+            const payment = currentLang === 'ar' ? (p.paymentAr || '') : (p.paymentEn || p.paymentAr || '');
+            const amenities = currentLang === 'ar' ? (p.amenitiesAr || []) : (p.amenitiesEn || p.amenitiesAr || []);
+            const loc = getLocationLabel(p.location);
+            const projectUnits = units.filter(u => u.projectId === p.id || u.location === p.location);
+            const waText = encodeURIComponent(`مرحباً NOVA EDGE، أستفسر عن مشروع: ${title}`);
+
+            document.getElementById('projectDetailContainer').innerHTML = `
+                <div class="page-banner text-white py-10">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-xs text-gray-300 mb-3 flex flex-wrap items-center gap-2">
+                            <button onclick="navigateTo('home')" class="hover:text-terracotta">${translations[currentLang].navHome}</button>
+                            <span>/</span>
+                            <button onclick="navigateTo('projects')" class="hover:text-terracotta">${translations[currentLang].navProjects}</button>
+                            <span>/</span>
+                            <span class="text-terracotta font-bold">${title}</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-black">${title}</h1>
+                        <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-bold">
+                            <span class="bg-white/15 px-3 py-1 rounded-[2px]">${loc}</span>
+                            ${delivery ? `<span class="bg-terracotta px-3 py-1 rounded-[2px]">${delivery}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-8 space-y-6">
+                            <img src="${p.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full h-72 sm:h-96 object-cover rounded-[3px] shadow-sm">
+                            <div class="bg-white p-6 rounded-[3px] border border-gray-200">
+                                <h2 class="text-xl font-black text-obsidian mb-3">${currentLang === 'ar' ? 'نبذة عن المشروع' : 'Project Overview'}</h2>
+                                <p class="text-sm text-slatebrand leading-relaxed">${desc}</p>
+                            </div>
+                            ${amenities.length ? `
+                            <div class="bg-white p-6 rounded-[3px] border border-gray-200">
+                                <h2 class="text-xl font-black text-obsidian mb-4">${currentLang === 'ar' ? 'المميزات والخدمات' : 'Amenities & Features'}</h2>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    ${amenities.map(a => `<div class="flex items-center gap-2 text-sm font-semibold text-obsidian"><span class="w-2 h-2 bg-terracotta inline-block"></span><span>${a}</span></div>`).join('')}
+                                </div>
+                            </div>` : ''}
+                        </div>
+
+                        <div class="lg:col-span-4 bg-white p-6 rounded-[3px] border border-gray-200 shadow-sm space-y-5 sticky top-24">
+                            <div>
+                                <span class="text-xs text-slatebrand">${currentLang === 'ar' ? 'تبدأ الأسعار من' : 'Starting Price'}</span>
+                                <div class="text-2xl font-black text-obsidian font-en mt-1">${p.price}</div>
+                            </div>
+                            ${payment ? `<div class="p-3.5 bg-surface border border-gray-200 rounded-[2px] text-xs font-bold text-obsidian">${payment}</div>` : ''}
+                            <div class="space-y-2.5 pt-2">
+                                <a href="https://wa.me/${WHATSAPP_PRIMARY}?text=${waText}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-[2px]">
+                                    ${currentLang === 'ar' ? 'استفسر عبر واتساب' : 'WhatsApp Inquiry'}
+                                </a>
+                                <a href="tel:+201154926008" class="block w-full text-center bg-obsidian hover:bg-terracotta text-white font-bold text-sm py-3 rounded-[2px] font-en">
+                                    ${currentLang === 'ar' ? 'اتصل الآن: 01154926008' : 'Call Now: 01154926008'}
+                                </a>
+                                <button onclick="navigateTo('projects')" class="block w-full text-center border border-gray-300 hover:border-obsidian text-obsidian font-bold text-xs py-2.5 rounded-[2px]">
+                                    ${currentLang === 'ar' ? '← العودة لجميع المشاريع' : '← Back to All Projects'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${projectUnits.length ? `
+                    <div class="pt-6 border-t border-gray-200">
+                        <h2 class="text-2xl font-black text-obsidian mb-6">${currentLang === 'ar' ? 'الوحدات المتاحة في هذا المشروع / المنطقة' : 'Available Units in This Project / Area'}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${projectUnits.map(unitCardHTML).join('')}
+                        </div>
+                    </div>` : ''}
+                </div>
+            `;
+        }
+
+        function renderUnitsPage() {
+            const offerFilter = document.getElementById('filterOffer').value;
+            const statusFilter = document.getElementById('filterStatus').value;
+            const typeFilter = document.getElementById('filterType').value;
+            const locFilter = document.getElementById('filterLocation').value;
+            const customLoc = document.getElementById('filterCustomLocation').value.trim().toLowerCase();
+
+            const filtered = units.filter(u => {
+                if (offerFilter !== 'all' && u.offerType !== offerFilter) return false;
+                if (statusFilter !== 'all' && u.status !== statusFilter) return false;
+                if (typeFilter !== 'all' && u.type !== typeFilter) return false;
+
+                if (customLoc) {
+                    const locAr = (locationLabels[u.location]?.ar || u.location).toLowerCase();
+                    const locEn = (locationLabels[u.location]?.en || u.location).toLowerCase();
+                    const titleAll = `${u.titleAr} ${u.titleEn || ''} ${u.code}`.toLowerCase();
+                    if (!locAr.includes(customLoc) && !locEn.includes(customLoc) && !titleAll.includes(customLoc)) return false;
+                } else if (locFilter !== 'all' && locFilter !== 'other') {
+                    if (u.location !== locFilter) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('unitsCountBadge').textContent = filtered.length;
+            const grid = document.getElementById('unitsPageGrid');
+            const empty = document.getElementById('unitsEmptyState');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(unitCardHTML).join('');
+            }
+        }
+
+        function renderUnitDetail(id) {
+            const u = units.find(item => item.id === id) || units[0];
+            if (!u) return;
+            const title = currentLang === 'ar' ? u.titleAr : (u.titleEn || u.titleAr);
+            const loc = getLocationLabel(u.location);
+            const payment = currentLang === 'ar' ? (u.paymentAr || '') : (u.paymentEn || u.paymentAr || '');
+            const finishing = currentLang === 'ar' ? (u.finishingAr || 'نصف تشطيب') : (u.finishingEn || 'Semi-Finished');
+            const waText = encodeURIComponent(`مرحباً NOVA EDGE، أستفسر عن الوحدة كود (${u.code}) - ${u.titleAr} في ${loc}`);
+
+            document.getElementById('unitDetailContainer').innerHTML = `
+                <div class="page-banner text-white py-10">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-xs text-gray-300 mb-3 flex flex-wrap items-center gap-2">
+                            <button onclick="navigateTo('home')" class="hover:text-terracotta">${translations[currentLang].navHome}</button>
+                            <span>/</span>
+                            <button onclick="navigateTo('units')" class="hover:text-terracotta">${translations[currentLang].navUnits}</button>
+                            <span>/</span>
+                            <span class="text-terracotta font-bold font-en">${u.code}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            ${getOfferBadge(u.offerType)}
+                            ${getStatusBadge(u.status)}
+                            <span class="bg-white/15 text-xs font-bold px-2.5 py-1 rounded-[2px] font-en">${u.code}</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-black">${title}</h1>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-8 space-y-6">
+                            <img src="${u.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full h-72 sm:h-[420px] object-cover rounded-[3px] shadow-sm">
+                            <div class="bg-white p-6 rounded-[3px] border border-gray-200">
+                                <h2 class="text-lg font-black text-obsidian mb-4">${currentLang === 'ar' ? 'مواصفات الوحدة' : 'Unit Specifications'}</h2>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                                    <div class="bg-surface p-3.5 rounded-[2px]">
+                                        <div class="text-xs text-slatebrand">${currentLang === 'ar' ? 'المساحة' : 'Area'}</div>
+                                        <div class="font-en font-black text-obsidian text-lg mt-1">${u.area} m²</div>
+                                    </div>
+                                    <div class="bg-surface p-3.5 rounded-[2px]">
+                                        <div class="text-xs text-slatebrand">${currentLang === 'ar' ? 'غرف النوم' : 'Bedrooms'}</div>
+                                        <div class="font-en font-black text-obsidian text-lg mt-1">${u.beds}</div>
+                                    </div>
+                                    <div class="bg-surface p-3.5 rounded-[2px]">
+                                        <div class="text-xs text-slatebrand">${currentLang === 'ar' ? 'الحمامات' : 'Bathrooms'}</div>
+                                        <div class="font-en font-black text-obsidian text-lg mt-1">${u.baths}</div>
+                                    </div>
+                                    <div class="bg-surface p-3.5 rounded-[2px]">
+                                        <div class="text-xs text-slatebrand">${currentLang === 'ar' ? 'التشطيب' : 'Finishing'}</div>
+                                        <div class="font-bold text-obsidian text-xs mt-2">${finishing}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-4 bg-white p-6 rounded-[3px] border border-gray-200 shadow-sm space-y-5 sticky top-24">
+                            <div>
+                                <div class="text-xs font-bold text-terracotta mb-1">${loc}</div>
+                                <div class="text-2xl font-black text-obsidian font-en">${u.price}</div>
+                            </div>
+                            ${payment ? `<div class="p-3.5 bg-surface border border-gray-200 rounded-[2px] text-xs font-bold text-obsidian">${payment}</div>` : ''}
+                            <div class="space-y-2.5 pt-2">
+                                <a href="https://wa.me/${WHATSAPP_PRIMARY}?text=${waText}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-[2px]">
+                                    ${currentLang === 'ar' ? 'استفسر عن الوحدة واتساب' : 'WhatsApp Unit Inquiry'}
+                                </a>
+                                <a href="tel:+201154926008" class="block w-full text-center bg-obsidian hover:bg-terracotta text-white font-bold text-sm py-3 rounded-[2px] font-en">
+                                    ${currentLang === 'ar' ? 'اتصل الآن: 01154926008' : 'Call Now: 01154926008'}
+                                </a>
+                                <button onclick="navigateTo('units')" class="block w-full text-center border border-gray-300 hover:border-obsidian text-obsidian font-bold text-xs py-2.5 rounded-[2px]">
+                                    ${currentLang === 'ar' ? '← العودة لجميع الوحدات' : '← Back to All Units'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCareers() {
+            const btnText = currentLang === 'ar' ? 'قدم الآن' : 'Apply Now';
+            document.getElementById('careersList').innerHTML = openJobs.map(j => `
+                <div class="bg-white p-6 rounded-[3px] border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-obsidian">${currentLang === 'ar' ? j.titleAr : j.titleEn}</h3>
+                        <div class="text-xs font-bold text-terracotta mt-1">${currentLang === 'ar' ? j.locAr : j.locEn}</div>
+                        <p class="text-sm text-slatebrand mt-2">${currentLang === 'ar' ? j.reqAr : j.reqEn}</p>
+                    </div>
+                    <button onclick="selectJobPosition('${j.val}')" class="shrink-0 bg-obsidian hover:bg-terracotta text-white text-xs font-bold px-5 py-2.5 rounded-[2px] transition-colors">
+                        ${btnText}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function selectJobPosition(posValue) {
+            const sel = document.getElementById('appPosition');
+            sel.value = posValue;
+            document.getElementById('careerFormBox').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('appName').focus();
+        }
+
+        function handleCareerSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('appName').value.trim();
+            const pos = document.getElementById('appPosition').value;
+            e.target.reset();
+            showToast(currentLang === 'ar'
+                ? `شكراً ${name}! تم استلام طلبك لوظيفة (${pos}) بنجاح.`
+                : `Thank you ${name}! Your application for (${pos}) has been received.`);
+        }
+
+        // ==================== SEARCH & FILTER HELPERS ====================
+        function toggleCustomInput(inputId, val) {
+            const el = document.getElementById(inputId);
+            if (val === 'other') {
+                el.classList.remove('hidden');
+                el.focus();
+            } else {
+                el.classList.add('hidden');
+                el.value = '';
+            }
+        }
+
+        function handleUnitsLocationSelect(val) {
+            const custom = document.getElementById('filterCustomLocation');
+            if (val === 'other') custom.focus();
+            else custom.value = '';
+            renderUnitsPage();
+        }
+
+        function applyHeroSearch() {
+            document.getElementById('filterOffer').value = document.getElementById('heroOffer').value;
+            document.getElementById('filterLocation').value = document.getElementById('heroLocation').value;
+            document.getElementById('filterCustomLocation').value = document.getElementById('heroLocation').value === 'other'
+                ? document.getElementById('heroCustomLocation').value.trim()
+                : '';
+            document.getElementById('filterType').value = document.getElementById('heroType').value;
+            document.getElementById('filterStatus').value = 'all';
+            navigateTo('units');
+        }
+
+        function resetUnitsFilters() {
+            document.getElementById('filterOffer').value = 'all';
+            document.getElementById('filterStatus').value = 'all';
+            document.getElementById('filterType').value = 'all';
+            document.getElementById('filterLocation').value = 'all';
+            document.getElementById('filterCustomLocation').value = '';
+            renderUnitsPage();
+        }
+
+        // ==================== CONTACT FORM ====================
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('leadName').value.trim();
+            const phone = document.getElementById('leadPhone').value.trim();
+            const msg = document.getElementById('leadMessage').value.trim();
+            const text = encodeURIComponent(`طلب استشارة عقارية من موقع NOVA EDGE:\nالاسم: ${name}\nالموبايل: ${phone}\nالتفاصيل: ${msg || 'أرغب في معرفة العروض المتاحة'}`);
+            window.open(`https://wa.me/${WHATSAPP_PRIMARY}?text=${text}`, '_blank', 'noopener,noreferrer');
+            e.target.reset();
+            showToast(currentLang === 'ar' ? 'تم تجهيز رسالتك على واتساب بنجاح' : 'Your WhatsApp inquiry is ready');
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-enter bg-obsidian text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-[2px] shadow-lg border-s-4 border-terracotta';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3400);
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
